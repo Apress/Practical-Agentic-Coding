@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.0: Chapter 16 forecast tracker, December 7, 2026
+
+- New file `chapter-16/forecast-tracker.md`: one entry per forecast the chapter makes (17 in all), with what the first-party source shows as of December 7, 2026, the date checked, and the source link. Observations state facts and leave the judgment to the reader. The Chapter 16 README links it.
+- `chapter-16/future-roles-and-skills.md` records the first two demand shifts: Indeed's share of job postings that mention AI, and Stack Overflow's survey share of developers who are the only AI user in their organization.
+- `chapter-16/UPDATES.md` gains the MCP six-month specification release cycle entry (next revision 2027-03-30). The Chapter 16 README now says the log is current as of December 7, 2026.
+
 ## v1.2.0: Part III and Part IV updates, December 7, 2026
 
 A feature release for Chapters 9 to 15 and the case study, plus a new quick reference on local inference. Every item was checked against vendor documentation and release notes and re-checked by a second pass. Code paths that changed were run.

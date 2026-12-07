@@ -187,6 +187,12 @@ This file covers changes in the industry. Corrections to book content go in [err
 - **What changed:** On November 30, 2026, Gemini 3.8 Flash left the Antigravity Free, Plus, Pro, and Ultra plans, and Gemini 4 Argon left Pro and Ultra. Both remain on Enterprise. Gemini 4 Hydrogen is now the only Gemini model on Free and Plus, and the default there. Paid plans get Gemini 4 Neon, Gemini 4 Carbon, and the Orchestrator, and Claude Sonnet 5.5 and Claude Opus 5.5 replaced the Claude 4.6 models with a separate quota. No Gemini 4 model carries a Flash or Pro name. Source: [antigravity.google/docs/models](https://antigravity.google/docs/models/).
 - **Chapters affected:** Chapter 6, Sections 6.1, 6.3, and 6.6. The book describes model tiers rather than fixed names, so its guidance holds. Where it says the Flash-class model, pick Gemini 4 Hydrogen on Free and Plus. The repository's Chapter 6 setup notes list the current picker.
 
+### 2026-11: MCP moves to a six-month specification release cycle
+
+- **Area:** protocols
+- **What changed:** On November 11, 2026, the Model Context Protocol project announced a regular six-month schedule. Specification releases land on the last Tuesday of March and September. The next revision targets March 30, 2027 (identifier `2027-03-30`). A soft freeze comes two and a half months before a release, Tier 1 SDK betas one and a half months before, and a hard freeze one month before. The announcement says existing clients and servers need no change because of the schedule. Source: [blog.modelcontextprotocol.io/posts/mcp-release-cycle](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/).
+- **Chapters affected:** Chapter 16, Section 16.2 (protocol maturation) and Section 16.7 (the quarterly framework check), and Chapter 4, Section 4.2. The book's guidance holds. Plan MCP SDK upgrades around the March and September releases, and read the soft-freeze draft in January and July to see what is coming.
+
 ### 2026-12: Amazon Ergo, an open-weights model for software engineering
 
 - **Area:** models
