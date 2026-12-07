@@ -197,6 +197,10 @@ jobs:
   # ===========================================================================
   change-scope:
     name: Determine change scope
+    # GitHub's runner-images README maps ubuntu-latest to Ubuntu 26.04 (rollout
+    # from October 19, 2026, planned to finish November 19, 2026). The gates run
+    # their scanners in Docker, so the runner OS does not change a verdict. Pin
+    # ubuntu-24.04 if a step of your own needs it. As of December 7, 2026.
     runs-on: ubuntu-latest
     outputs:
       code: ${{ steps.scope.outputs.code }}

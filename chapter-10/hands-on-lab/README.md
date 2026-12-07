@@ -113,6 +113,62 @@ cp .env.example .env
 # ANTHROPIC_API_KEY=your_actual_key_here
 ```
 
+#### Optional: run the agents on a local model
+
+As of December 7, 2026. Use this for a dry run of the coordination patterns at
+no token cost. Output quality drops. Why per-agent model choice matters:
+Section 10.3.
+
+1. Start a local server with an Anthropic-compatible `/v1/messages` endpoint,
+   for example [Ollama](https://docs.ollama.com/api/anthropic-compatibility).
+   Pull a model: `ollama pull <model>`.
+2. In `.env`, keep a key line and name the model for each agent:
+
+   ```bash
+   # Ollama ignores the key. verify_setup.py needs 20 or more characters in it.
+   ANTHROPIC_API_KEY=local-placeholder-key-000
+   DEV_AGENT_MODEL=<model>
+   QA_AGENT_MODEL=<model>
+   SCRUM_AGENT_MODEL=<model>
+   ```
+
+3. Export the base URL in the shell you run the lab from. Do not put it in
+   `.env`. `starter/config.py` rejects keys it does not know, and
+   `ANTHROPIC_BASE_URL` is one of them. The Anthropic SDK reads the variable
+   from the environment when each agent builds its client.
+
+   ```bash
+   export ANTHROPIC_BASE_URL=http://localhost:11434
+   ```
+
+4. Run `python verify_setup.py`, then `python example_usage.py`.
+
+What to expect:
+
+- The agents send a plain request: the model name, `max_tokens`, the system
+  prompt, and one user message. They send `thinking` only to a model name that
+  starts with `claude-sonnet-5-5`, and they never send `temperature`, so a
+  local model gets a request it accepts.
+- A model that thinks by default returns a thinking block before its text. The
+  agents read the first text block, so the reply still comes through. Each call
+  takes longer than a hosted call.
+- Ollama's default context window is 4096 tokens. If replies come back cut off,
+  raise it, for example `OLLAMA_CONTEXT_LENGTH=16384 ollama serve`. See "How
+  can I specify the context window size?" in the
+  [Ollama FAQ](https://docs.ollama.com/faq).
+- `ANTHROPIC_BASE_URL` applies to every agent in the process. To mix hosted and
+  local agents, pass `base_url` per agent where `starter/base_agent.py` builds
+  `AsyncAnthropic`.
+- To go back to Claude, run `unset ANTHROPIC_BASE_URL` and restore the model
+  names in `.env`.
+
+Tested on December 7, 2026 with Ollama and `qwen3:8b`: `verify_setup.py` passes
+the environment and agent checks, and one `DevAgent.implement_feature()` call
+returns a text reply through `/v1/messages`.
+
+Other runtimes and endpoints:
+[local-inference-cost-guide.md](../../chapter-15/local-inference-cost-guide.md).
+
 ### Step 4: Verify Setup
 
 ```bash

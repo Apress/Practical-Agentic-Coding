@@ -2,15 +2,36 @@
 
 Reference: Chapter 10, Section 10.8
 
-> **Agent teams switch (as of November 7, 2026).** Agent teams are experimental
+> **Agent teams switch (as of December 7, 2026).** Agent teams are experimental
 > in Claude Code and disabled unless you opt in. To switch them on:
 >
-> 1. Set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in your shell, or under
->    `"env"` in `.claude/settings.json`.
-> 2. Start a new interactive session.
+> 1. Start Claude Code with the switch on for that one session:
+>    `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 claude`.
+> 2. To see the shared task list (Section 10.6), add the task tools to the
+>    same command:
+>    `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 CLAUDE_CODE_ENABLE_TODO_TOOLS=1 claude`.
+>    Claude Code leaves the task tools out on current models, and the team
+>    then coordinates by messages only. This lab works either way, because
+>    teammates message each other directly. Teammates in split panes do not
+>    inherit a shell variable, so for split panes pass it through `--settings`
+>    instead:
+>    `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 claude --settings '{"env":{"CLAUDE_CODE_ENABLE_TODO_TOOLS":"1"}}'`.
+>    See "Task tool availability" in the
+>    [Claude Code tools reference](https://code.claude.com/docs/en/tools-reference#task-tool-availability).
 >
-> Check the agent teams page at code.claude.com/docs for the current switch.
-> Expect the interface details to shift.
+> Prefer the one-session form over an `"env"` entry in `.claude/settings.json`.
+> While agent teams are on, Claude Code can start a named subagent as a
+> teammate, so the Section 10.7 team manager may form a team you did not ask
+> for. If you did put `1` in `.claude/settings.json`, change it to `0` before
+> you go back to the main lab. A settings-file change takes effect without a
+> restart. A project `.claude/settings.json` that sets `1` wins over a
+> user-level `0`. If you used `export` in your shell instead, run
+> `unset CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` and start a new session. See
+> "Claude spawns teammates instead of subagents" on the
+> [agent teams page](https://code.claude.com/docs/en/agent-teams).
+>
+> Check the agent teams page for the current switch. Expect the interface
+> details to shift.
 
 **Time**: 45-60 minutes. This is the second half of the chapter's 90-120
 minute lab budget (Sections 10.7 and 10.8).

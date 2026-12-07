@@ -23,6 +23,7 @@ Record the before-state with numbers. The table is a suggested minimum. For the 
 | Lead time for changes | | | |
 | Deployment frequency | | | |
 | Change failure rate | | | |
+| Deployment rework rate (optional, DORA) | | | |
 | Review queue age (PR open to merge) | | | |
 | Relevant cost line (licenses, tokens) | | | |
 

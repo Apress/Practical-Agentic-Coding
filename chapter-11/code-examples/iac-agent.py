@@ -46,14 +46,18 @@ from typing import Any, Optional
 
 # The configuration a reader drops into their agent's MCP settings. The agent
 # code below assumes these two servers are reachable under these names. The
-# mcp-proxy-for-aws version is pinned on purpose: AWS recommends pinning the
-# proxy rather than floating on the latest release to limit supply-chain risk.
-# Check PyPI for the current version before copying this.
+# proxy is pinned on purpose (Section 11.4). Use the mcp-proxy-for-aws-cli
+# package for uvx: it pins the proxy and every dependency it installs. Check
+# PyPI for the current version before copying this. AWS's setup guide also
+# offers OAuth, which needs no local proxy.
+# As of December 7, 2026: Section 11.4 names mcp-proxy-for-aws. This copy uses
+# mcp-proxy-for-aws-cli@2.0.0, the distribution AWS publishes for uvx, because
+# it also pins the dependency tree.
 MCP_SERVERS_CONFIG = {
     "mcpServers": {
         "aws": {
             "command": "uvx",
-            "args": ["mcp-proxy-for-aws@1.6.4",
+            "args": ["mcp-proxy-for-aws-cli@2.0.0",
                      "https://aws-mcp.us-east-1.api.aws/mcp",
                      "--metadata", "AWS_REGION=us-west-2"],
         },

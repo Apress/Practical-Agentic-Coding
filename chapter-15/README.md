@@ -16,6 +16,8 @@ chapter-15/
 │                            #   to measure, minimum viable set (Sections 15.5-15.8)
 ├── roi-worksheet.md         # Quarterly investment/return worksheet with the J-curve
 │                            #   framing (Section 15.7)
+├── local-inference-cost-guide.md  # When a local model pays off, how to point the
+│                            #   labs at one, what each Part II tool supports
 └── dashboard-template.md    # The Section 15.9 dashboard: seven starter KPI rows
                              #   plus a blank fill-in copy for your team
 ```
@@ -28,7 +30,7 @@ chapter-15/
   - The book's seven KPIs as starter rows. The KPI and data source are pre-filled. You set the other four columns.
   - A blank six-column copy for your own team. The columns are KPI, data source, cadence, your target range, action trigger, and owner.
 
-The Part II tools have enterprise cost and usage features that feed the cost and adoption rows. Examples are Kiro credit pooling and usage export, Copilot usage metrics, and Claude Code spend controls. See the "Go further" lists for [Kiro](../chapter-05/README.md#go-further-with-kiro), [Cursor and GitHub Copilot](../chapter-07/README.md#go-further-with-cursor-and-github-copilot), and [Claude Code](../chapter-08/README.md#go-further-with-claude-code).
+The Part II tools have enterprise cost and usage features that feed the cost and adoption rows. Examples are Kiro credit pooling and usage export, Copilot usage metrics, and Claude Code spend controls. See the "Go further" lists for [Kiro](../chapter-05/README.md#go-further-with-kiro), [Cursor and GitHub Copilot](../chapter-07/README.md#go-further-with-cursor-and-github-copilot), and [Claude Code](../chapter-08/README.md#go-further-with-claude-code). Local models are a lever on the token line (Section 15.7). [local-inference-cost-guide.md](./local-inference-cost-guide.md) covers when they pay off, what to measure, and how to point the labs at one.
 
 ## How to use this chapter's assets
 

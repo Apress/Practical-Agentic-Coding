@@ -1,8 +1,8 @@
 # AI-DLC Workflows 2.x: How It Differs and How to Run This Lab on It
 
-> **Update to the book (as of November 7, 2026).** AI-DLC 2.11.3 is the
+> **Update to the book (as of December 7, 2026).** AI-DLC 2.11.5 is the
 > stable release on the repository's default `main` branch. These notes were
-> checked against 2.11.0. The 2.11.3 changes are noted where they apply. The
+> checked against 2.11.0. Later changes are noted where they apply. The
 > 2.x line ships a release every week or two. Treat the details below as a
 > snapshot.
 
@@ -86,11 +86,15 @@ Construction. Team Units need a single-repository workspace.
    asks one merge question. Choose Approve to land the Unit.
 5. In the claiming clone, run a plain `git pull` to take main back.
 
-`/aidlc team-board` shows claims and merge readiness. 2.11.3 is the first
-release where the flow runs end to end with an agent. It was tried on Claude
-Code and GitHub Copilot CLI. Its release notes list gaps that are still open
-([CLI commands](https://github.com/awslabs/aidlc-workflows/blob/v2.11.3/docs/guide/12-cli-commands.md),
-[2.11.3 release notes](https://github.com/awslabs/aidlc-workflows/releases/tag/v2.11.3)).
+`/aidlc team-board` shows claims and merge readiness. As of December 7, 2026,
+put everyone on the team on 2.11.3 or later. A lead on 2.11.2 or earlier
+cannot merge a Unit published from a newer release. From 2.11.4, team work
+reads its integration branch only from a `- **Integration branch**: <name>`
+line under `## Way of Working` in `project.md`, `team.md`, or `org.md`. With
+an agent, the first team step records that line for work begun on an earlier
+release. A script that runs `aidlc unit` commands with no agent must add the
+line first, or the commands exit 1
+([2.11.4 release notes](https://github.com/awslabs/aidlc-workflows/releases/tag/v2.11.4)).
 
 ## Running the Section 14.9 lab on 2.x
 
@@ -237,13 +241,18 @@ an audit trail.
 4. Wire the engine's run into CI.
 5. Add the Chapter 11 security and cost gates around it.
 
-> **CI update (as of November 7, 2026).** Set `AIDLC_UNATTENDED=1` in the CI
+> **CI update (as of December 7, 2026).** Set `AIDLC_UNATTENDED=1` in the CI
 > job. Gates keep waiting for a person. A pipeline can run stages but cannot
 > approve them. From 2.11.3, if the agent asks on its own for a system
-> package install, the install is held. It does not run. Install the job's tools in a
-> step before AI-DLC starts
+> package install, the install is held. It does not run. From 2.11.4, the
+> same hold applies to finished or archived work. Install the job's tools in
+> a step before AI-DLC starts
 > ([interaction modes](https://github.com/awslabs/aidlc-workflows/blob/v2.11.3/docs/guide/07-interaction-modes.md),
 > [2.11.3 release notes](https://github.com/awslabs/aidlc-workflows/releases/tag/v2.11.3)).
+> On a GitHub Copilot CLI job, from 2.11.4, also pass
+> `--allow-tool='shell(.aidlc/bin/aidlc-engine)'`. Without it, Copilot CLI
+> refuses AI-DLC's commands
+> ([2.11.4 release notes](https://github.com/awslabs/aidlc-workflows/releases/tag/v2.11.4)).
 
 Check the harness table in the repository README first. As of November 7,
 2026, it lists Claude Code, Kiro IDE and Kiro CLI, Codex CLI, Cursor,

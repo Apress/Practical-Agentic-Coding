@@ -94,8 +94,9 @@ For the main lab (Sections 10.7 and 10.8):
 - On Windows, WSL. The hook scripts are bash (see
   [code-examples/README.md](./code-examples/README.md)).
 - For the Section 10.8 challenge, turn on Claude Code's experimental agent
-  teams feature (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`; see
-  [challenge-lab/README.md](./challenge-lab/README.md)).
+  teams feature for that session only with
+  `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 claude`. See
+  [challenge-lab/README.md](./challenge-lab/README.md).
 
 **Time required**: 90-120 minutes, covering Sections 10.7 and 10.8 together.
 

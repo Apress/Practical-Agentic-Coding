@@ -91,6 +91,8 @@ Keep these off your dashboard:
 
 The reason for each and its replacement metric: Table 15.15 in the book.
 
+As of December 7, 2026, vendor usage dashboards show some of these by default, such as lines accepted, accept rate, and usage leaderboards. Use them to track team adoption (seats vs active users). Do not rank people by them. DORA says the same about token-spend leaderboards ([DORA, June 2026](https://dora.dev/insights/finding-balance-in-the-era-of-tokenmaxxing/)). Why: Chapter 15, Section 15.4.
+
 ## Minimum viable measurement (Section 15.8)
 
 Get these six running before you wire any of the KPIs above. They need only Git, CI, and your tool admin console. Details: Table 15.17 in the book.

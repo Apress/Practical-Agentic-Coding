@@ -40,3 +40,22 @@ the platform layer").
    guardrails are set up on their own. For how their settings differ
    between a business solution and developer tooling, see Chapter 12,
    Section 12.2.
+5. **Pin data retention on AWS.** As of December 7, 2026. Bedrock sets a
+   data retention mode per Region, for the account and for each project.
+   Some models run only under `aws_review`. That mode keeps prompts and
+   outputs inside AWS for up to 30 days, and AWS staff may review them.
+   For developer tooling, where the prompts are your code, set `none` and
+   deny every other mode with an SCP on the `bedrock-mantle:DataRetentionMode`
+   and `bedrock:DataRetentionMode` condition keys. Include the project
+   actions, because a project's mode overrides the account's. Pinning
+   `none` makes every model that requires retention unavailable in that
+   account. If you need one of them, ask your AWS account team about
+   zero-data-retention (ZDR) approval instead of loosening the SCP.
+   Trusted access programs change where retained data is stored and who
+   reviews it. Deny opt-in with an SCP as well. The mode is set through
+   the API, with no console setting yet. See
+   docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html (the
+   SCP examples) and
+   docs.aws.amazon.com/bedrock/latest/userguide/trusted-access-programs.html
+   (the programs and the opt-in SCP). For why the two consumers need
+   different settings, see Chapter 12, Section 12.2.

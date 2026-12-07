@@ -35,6 +35,18 @@ This file covers changes in the industry. Corrections to book content go in [err
 
 ## Entries
 
+### 2026-01: DORA reports five software delivery metrics
+
+- **Area:** other
+- **What changed:** DORA's metrics guide, last updated January 5, 2026, lists five software delivery metrics: change lead time, deployment frequency, change failure rate, failed deployment recovery time (renamed from time to restore service in 2023), and deployment rework rate (added in 2024). The book's Chapter 15 worksheets use the four keys. Sources: [dora.dev/guides/dora-metrics](https://dora.dev/guides/dora-metrics/), [dora.dev/insights/dora-metrics-history](https://dora.dev/insights/dora-metrics-history/).
+- **Chapters affected:** Chapter 15, Sections 15.2 and 15.3, and Chapter 13's case-study worksheet. The book's guidance holds. Add deployment rework rate as an optional row when your deployment tooling can count it. The repository's dashboard template and case-study worksheet carry the row.
+
+### 2026-02: The Claude memory tool leaves beta
+
+- **Area:** models
+- **What changed:** Since February 17, 2026, the Anthropic memory tool is added with the tool type `memory_20250818` and no beta header. The SDK helper classes still sit in the SDK's beta namespace. Server-side compaction of a conversation, on demand (beta header `compact-2026-09-04`, September 14, 2026) or at a token threshold, pairs with a memory backend so that facts survive the compacted turns. Sources: [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool), [compaction](https://platform.claude.com/docs/en/build-with-claude/compaction).
+- **Chapters affected:** Chapter 9, Sections 9.2 and 9.5. The book calls the memory tool beta. The book's memory architecture guidance holds as written. The repository's Chapter 9 notes carry the request shape.
+
 ### 2026-07: The Digital Omnibus on AI moves the EU AI Act's high-risk dates
 
 - **Area:** other
@@ -127,6 +139,18 @@ This file covers changes in the industry. Corrections to book content go in [err
 - **What changed:** On November 30, 2026, Kiro made Enterprise Management generally available. Admins write one policy in Kiro Governance Language (a YAML format) in the AWS console, with the AWS CLI, or with the API. Kiro applies it in the IDE, the CLI, Kiro Web, and Kiro Crew, including steering files, Skills, and Powers distributed to every developer. The same day, memory sync across devices and shared Kiro Crews for teams arrived, and the Kiro for VS Code extension (November 20, 2026) extended the `.kiro/` workflow to VS Code. Sources: [kiro.dev/changelog/general/enterprise-management-generally-available](https://kiro.dev/changelog/general/enterprise-management-generally-available/), [kiro.dev/docs/enterprise/enterprise-management](https://kiro.dev/docs/enterprise/enterprise-management/), [kiro.dev/blog/kiro-for-vs-code](https://kiro.dev/blog/kiro-for-vs-code/).
 - **Chapters affected:** Chapter 5, Sections 5.4, 5.5, and 5.8. The book's guidance holds as written. Global steering as the chapter describes it now has an organization-wide form in distributed steering. The ["Go further with Kiro" list](../chapter-05/README.md#go-further-with-kiro) has the details.
 
+### 2026-11: AI-DLC 2.11.4 and 2.11.5 change team work and Copilot CLI runs
+
+- **Area:** tools
+- **What changed:** AI-DLC 2.11.4 (November 13, 2026) reads a team's integration branch from a `- **Integration branch**` line under `## Way of Working`. An agent records the line itself on the first team step. Agentless `aidlc unit` scripts without the line exit 1. GitHub Copilot CLI jobs in CI pass `--allow-tool='shell(.aidlc/bin/aidlc-engine)'` and hold installs on finished or archived work in unattended runs. AI-DLC 2.11.5 (November 25, 2026) is the stable release on `main`. Sources: [AI-DLC 2.11.4 release notes](https://github.com/awslabs/aidlc-workflows/releases/tag/v2.11.4), [AI-DLC 2.11.5 release notes](https://github.com/awslabs/aidlc-workflows/releases/tag/v2.11.5).
+- **Chapters affected:** Chapter 14, Sections 14.3 and 14.5 (the AI-DLC migration lab). The book's phased migration guidance holds. Readers running the lab on a current AI-DLC follow the dated notes in `chapter-14/hands-on-lab/UPDATES-AIDLC-2.0.md`.
+
+### 2026-11: Amazon Bedrock data retention modes and trusted access programs
+
+- **Area:** models
+- **What changed:** Amazon Bedrock sets a data retention mode per Region, for the account and for each project (`none`, `default`, `aws_review`, the legacy `provider_data_share`, and `inherit`). Some models run only under `aws_review`, which keeps prompts and outputs inside AWS for up to 30 days for review. Pinning `none` makes those models unavailable unless the account holds a per-model zero-data-retention approval. On November 23, 2026, AWS added trusted access programs, provider offers that change where retained data is stored and who reviews it, with IAM and SCP controls for opt-in. Sources: [Data retention](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html), [Trusted access programs](https://docs.aws.amazon.com/bedrock/latest/userguide/trusted-access-programs.html).
+- **Chapters affected:** Chapter 12, Section 12.2. The book's guidance holds as written. The model allowlist and the retention mode are separate controls, and developer-tooling accounts, where the prompts are the code, should pin `none` by SCP. See item 5 in [chapter-12/code-examples/model-access-policies/README.md](../chapter-12/code-examples/model-access-policies/README.md).
+
 ### 2026-11: Kiro renames Autopilot to Accept file changes
 
 - **Area:** tools
@@ -179,7 +203,7 @@ This file covers changes in the industry. Corrections to book content go in [err
 
 - **Area:** tools
 - **What changed:** On December 2, 2026, AWS announcements began calling AWS DevOps Agent "AWS Ops Agent (formerly DevOps Agent)" and described it as going deeper into networking (preview), AI workload operations (Amazon Bedrock, AgentCore, and SageMaker), FinOps (preview), and Well-Architected optimization. Code change risk analysis, which reviews code changes for production risks before deployment, became generally available the same day. It is available at no additional cost through February 2, 2027; after that, static analysis and verification testing are billed as separate line items. The documentation path, the `aws devops-agent` CLI command, and the IAM prefix are unchanged. Sources: [AWS Ops Agent adds domain expertise](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/), [code change risk analysis](https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/).
-- **Chapters affected:** Chapter 11, Sections 11.2 and 11.4. The book's guidance holds as written. Where the chapter says "AWS DevOps Agent", read "AWS Ops Agent".
+- **Chapters affected:** Chapter 11, Sections 11.2 and 11.4. The book's guidance holds as written. Where the chapter says "AWS DevOps Agent", read "AWS Ops Agent". Update, December 7, 2026: the repository's Chapter 11 "Go further" list now covers the agent's investigation replay and grading, skill sandbox and access profiles, staged mitigation plans, and AI workload operations skills.
 
 ### 2026-12: Sentry removes Seer Code Review and bills Seer by usage
 
@@ -198,3 +222,9 @@ This file covers changes in the industry. Corrections to book content go in [err
 - **Area:** tools
 - **What changed:** The Claude Code docs say `--bare`, which skips CLAUDE.md, hooks, skills, subagents, MCP servers, and auto memory, will become the default for `claude -p` in a future release. As of 2.1.337 (December 4, 2026) it is still opt-in, and a plain `-p` run loads a project's hooks and `.mcp.json` servers with no trust prompt. From 2.1.337, a `-p` run in auto mode that could not check an action exits 1 with `is_error: true`.
 - **Chapters affected:** Chapter 8, Section 8.5 and Challenge Lab 3, and Chapter 11, Sections 11.2 and 11.5. The book's guidance holds. Pass `--bare` explicitly in CI, pass CLAUDE.md rules with `--append-system-prompt-file` when a gate needs them, and treat exit 1 from an auto-mode run as a failed gate. The repository's Chapter 8 listings note has the details.
+
+### 2026-12: Local inference becomes a documented path for narrow agent work
+
+- **Area:** models
+- **What changed:** Ollama, llama.cpp, vLLM, and LM Studio all document OpenAI-compatible and Anthropic-compatible endpoints, so the repository's Python labs can run narrow, high-volume calls (embeddings, memory extraction, failure classification, fast-tier routing) on a local model with a base URL change. Vendor positions differ. Anthropic does not support routing Claude Code to non-Claude models through a gateway. VS Code adds providers and local models through Chat: Manage Language Models and the Ollama extension, in chat only. The Antigravity Python SDK runs agents on local or on-device models while the App and IDE do not. Cursor and Kiro document no local path. Sources: [Ollama OpenAI compatibility](https://docs.ollama.com/api/openai-compatibility), [Claude Code LLM gateways](https://code.claude.com/docs/en/llm-gateway), [VS Code model providers](https://code.visualstudio.com/docs/agent-customization/model-providers), [Antigravity SDK local models](https://antigravity.google/docs/sdk/local-models/).
+- **Chapters affected:** Chapter 15, Section 15.7, and Chapter 16, Section 16.2. The book's guidance holds. Local models remain a lever on the token line, not a replacement for frontier models on long-horizon work. Setup, measurement, and per-tool support are in `chapter-15/local-inference-cost-guide.md`, and the ROI worksheet gained a Step 6 local-offload check.

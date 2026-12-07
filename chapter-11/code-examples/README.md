@@ -94,13 +94,16 @@ Where to look in the code:
 
 The printed configuration is the Agent Toolkit for AWS setup from Section 11.4:
 
-- The managed AWS MCP Server, bridged locally by `mcp-proxy-for-aws`.
+- The managed AWS MCP Server, bridged locally by `mcp-proxy-for-aws-cli`.
 - HashiCorp's Terraform MCP server, run from its Docker image.
 
 Provisioning goes through `aws___run_script`. It runs agent-written boto3
 scripts in a sandbox with AWS API access. The proxy version in the config is
-pinned on purpose. Check PyPI for the current `mcp-proxy-for-aws` release before
-you copy it.
+pinned on purpose. As of December 7, 2026, AWS publishes `mcp-proxy-for-aws-cli`
+for `uvx` use. It pins the proxy and its whole dependency tree. Check PyPI for
+its current release before you copy the config. For a client without a local
+proxy, the [AWS MCP Server setup guide](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html)
+also shows OAuth.
 
 The MCP client is a recording fake. Swap in a real MCP client, and the agent
 code above it does not change. One exception: the drift check's `plan` call
@@ -225,7 +228,40 @@ into production code:
 1. Replace the simulated call with the real one:
    - `asyncio.create_subprocess_exec` for scanners.
    - A real MCP client for `FakeMCPClient`.
-   - Your model client for the `_llm_*` stand-ins.
+   - Your model client for the `_llm_*` stand-ins. A small local model fits
+     `_llm_classify`: the output is one value from `FailureType`. The stub has
+     no client and no model setting, so replace its body. Run `pip install
+     openai`, point the client at a local server (the key is required but
+     ignored), and reject any reply that is not a `FailureType` value. As of
+     December 7, 2026, Ollama's OpenAI-compatible endpoint is
+     `http://localhost:11434/v1`
+     ([docs](https://docs.ollama.com/api/openai-compatibility)).
+
+     ```python
+     from openai import AsyncOpenAI
+
+     client = AsyncOpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
+
+     async def _llm_classify(self, step: str, error: str, logs: str) -> str:
+         valid = {t.value for t in FailureType}
+         prompt = (
+             f"Classify this CI failure. Reply with one word from {sorted(valid)}.\n"
+             f"Step: {step}\nError: {error}\nLog tail:\n{logs}"
+         )
+         reply = await client.chat.completions.create(
+             model="<model>",
+             messages=[{"role": "user", "content": prompt}],
+             temperature=0,
+         )
+         answer = (reply.choices[0].message.content or "").strip().lower()
+         return answer if answer in valid else FailureType.UNKNOWN.value
+     ```
+
+     The Anthropic-compatible route works too:
+     `Anthropic(base_url="http://localhost:11434", api_key="ollama")` with the
+     `anthropic` package hinted in `requirements.txt`. Keep the security and
+     cost gate decisions on a hosted model. Which work suits a local model:
+     [local-inference-cost-guide.md](../../chapter-15/local-inference-cost-guide.md).
 2. Swap the in-memory `SimpleDevMemory` / `SimpleEpisodicMemory` for the memory
    system from Chapter 9, which persists to a vector store.
 3. Add the error handling and retry logic the examples leave out.

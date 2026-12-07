@@ -1,5 +1,46 @@
 # Changelog
 
+## v1.2.0: Part III and Part IV updates, December 7, 2026
+
+A feature release for Chapters 9 to 15 and the case study, plus a new quick reference on local inference. Every item was checked against vendor documentation and release notes and re-checked by a second pass. Code paths that changed were run.
+
+New file:
+
+- `chapter-15/local-inference-cost-guide.md`: which agent work to move to a local model, what to measure first, how to start Ollama, llama.cpp, vLLM, or LM Studio, how to point the Chapter 4, 9, 10, and 11 labs at a local endpoint, what each Part II tool supports, and the caveats. The ROI worksheet gains a Step 6 local-offload check and a local inference row.
+
+Chapter 9:
+
+- The Anthropic memory tool needs no beta header. A dated note pairs a memory backend with the Messages API's on-demand and threshold compaction.
+
+Chapter 10:
+
+- Turning on agent teams changes ordinary delegation in the same project. The challenge lab recommends the one-session form of the switch and explains the shared task list's opt-in on current models.
+- The hands-on lab documents an optional local-model run through `ANTHROPIC_BASE_URL`, tested with Ollama and `qwen3:8b`.
+
+Chapter 11:
+
+- `iac-agent.py` pins `mcp-proxy-for-aws-cli@2.0.0`, the distribution AWS now documents for `uvx`, with a dated note on the difference from the printed listing.
+- Go further list: AWS Ops Agent investigation replay and grading, skill sandbox and access profiles, code change risk analysis, staged mitigation plans and specialists, AI budgets in AWS Billing and Cost Management, CodeRabbit review policy in Markdown and formal verification, Seer Agent's Linear and Supabase connections. AWS Continuum and the preview Ops Agent specialists sit in dated notes.
+- The self-healing pipeline README shows how to replace the `_llm_classify` stub with a call to a local model.
+- The gates workflow notes that `ubuntu-latest` maps to Ubuntu 26.04.
+
+Chapter 12:
+
+- The model access policy README adds Bedrock data retention modes, the zero-retention SCP, and trusted access programs as a fifth control.
+- Go further list: the MCP Security Best Practices guide updated for spec 2026-07-28, OWASP's Securing Agentic Applications V2 and data security guidance. Bedrock Guardrails stateful guardrails sit in a dated note.
+
+Chapters 13 to 15 and the case study:
+
+- AI-DLC 2.11.5 is the stable release. The Chapter 14 notes cover the integration branch line and the Copilot CLI `--allow-tool` form.
+- DORA reports five delivery metrics. The dashboard template and the case-study worksheet gain an optional deployment rework rate row.
+- The ROI worksheet points to DORA's ROI report and calculator, splits seats from pooled or metered usage, and notes Claude Code's list-price default and the `modelPricing` setting.
+- The KPI reference and dashboard template warn against ranking people by vendor usage dashboards and add a team-total AI spend row.
+- The case study's Bedrock Agents Classic notes cover the AgentCore managed harness route and Claude Managed Agents for Amazon Bedrock.
+
+Chapter 16:
+
+- `UPDATES.md` gains entries for DORA's five metrics, the Claude memory tool leaving beta, AI-DLC 2.11.4 and 2.11.5, Bedrock data retention, and local inference. The AWS Ops Agent entry points to the Chapter 11 list.
+
 ## v1.1.0: Part II capability updates, December 7, 2026
 
 A feature release for Chapters 4 to 8. It adds the capabilities each tool shipped between the book's cut-off and December 7, 2026, to the "Go further" lists and the quick references, with one first-party link per item. Features a vendor still labels preview or experimental sit in dated notes instead. Every item was checked against vendor documentation and release notes, then re-checked by a second pass before it was applied. Nothing in the labs changed.

@@ -1,9 +1,9 @@
 # Cloud Deployment Architecture: AWS & GCP
 
-> **Note (as of November 7, 2026):** This comparison dates from December 2025 and is not maintained. Prices and service details differ today.
+> **Note (as of December 7, 2026):** This comparison dates from December 2025 and is not maintained. Prices and service details differ today.
 >
 > - **DynamoDB pricing.** The AWS DynamoDB on-demand pricing page lists $0.625 per million write request units and $0.125 per million read request units in us-east-1. These are half the figures in Section 5. The arithmetic in the first and third takeaways there changes.
-> - **Bedrock Agents.** Amazon Bedrock Agents, which AWS calls Bedrock Agents Classic, is closed to new customers (from July 30, 2026). AWS recommends Amazon Bedrock AgentCore for new agent work. This affects the choice in Section 1.3.
+> - **Bedrock Agents.** Amazon Bedrock Agents, which AWS calls Bedrock Agents Classic, is closed to new customers (from July 30, 2026). Existing accounts keep it in maintenance mode, with no planned end-of-life date. AWS recommends Amazon Bedrock AgentCore for new agent work, and its managed harness as the migration target. The `amazon-bedrock` skill in the [agent toolkit for AWS](https://github.com/aws/agent-toolkit-for-aws) maps each component of an existing agent to its harness equivalent, and the AgentCore CLI can import an existing configuration ([AWS](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html)). Bedrock has also run Claude Managed Agents in preview since December 1, 2026 ([AWS](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html)). This affects the choice in Section 1.3.
 >
 > Check the current AWS and Google Cloud pricing pages before you rely on any figure here.
 

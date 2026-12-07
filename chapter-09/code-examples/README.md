@@ -34,6 +34,18 @@ python confidence_decay.py
 Section 9.1 has no code. Section 9.6's DevMemory is in `../hands-on-lab/`.
 Section 9.7's TeamMemory is in `../challenge-lab/`.
 
+> **Context compaction on the Claude API (as of December 7, 2026).**
+> `context_budget.py` does the Section 9.2 cache/disk split by hand. The Claude
+> Messages API can also do the trimming for you. Compaction replaces older
+> turns with a server-written summary, either when your code asks for it or
+> when input tokens reach a threshold you set. Both forms are in beta.
+> On-demand compaction shipped on September 14, 2026, behind the
+> `compact-2026-09-04` beta header. Pair compaction with an external memory
+> store so the facts you need survive the summary. See
+> [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction)
+> and "Using with compaction" in the
+> [memory tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool).
+
 ## How these relate to the lab
 
 The lab versions run against Mem0 and ChromaDB. Their inputs are the dicts

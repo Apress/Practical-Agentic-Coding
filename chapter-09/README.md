@@ -10,6 +10,11 @@ Code examples, hands-on lab, and challenge lab for Chapter 9.
 > - **The lab names a model for Mem0.** OpenAI does not serve Mem0's built-in
 >   default model. `memory_core.py` adds an `llm` block to `mem0_config` that
 >   names `gpt-5.6-luna`.
+> - **The Anthropic memory tool needs no beta header (as of December 7, 2026).**
+>   Section 9.5 calls it beta. Since February 17, 2026, you add it with the tool type
+>   `memory_20250818` and no beta header. The SDK helper classes still sit in
+>   the SDK's beta namespace. See the
+>   [memory tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool).
 
 ## What's here
 
