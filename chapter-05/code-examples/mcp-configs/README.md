@@ -34,6 +34,8 @@ MCP servers are configured in `.kiro/settings/mcp.json`:
 }
 ```
 
+As of December 7, 2026, remote HTTP servers that use your company's sign-in can share one sign-in. In the IDE, add a top-level `identityProvider` block (the issuer URL and client ID from your admin) to `~/.kiro/settings/mcp.json`. Kiro reads that block only from the user-level file and ignores it in the workspace file. Then choose **Sign in** on the **Organization sign-in** row in the MCP Servers view. In Kiro CLI V3, run `kiro-cli mcp idp setup` with the same issuer and client ID, then open `/mcp` and press Enter. The lab's own servers do not need this. Introduced in Kiro IDE 1.4.236 and Kiro CLI 3.5 (November 2026). See [Kiro docs: MCP configuration](https://kiro.dev/docs/mcp/configuration/) and the [Kiro CLI 3.5 changelog](https://kiro.dev/changelog/cli/3-5/).
+
 ## Available Examples
 
 | File | Description | Prerequisites |

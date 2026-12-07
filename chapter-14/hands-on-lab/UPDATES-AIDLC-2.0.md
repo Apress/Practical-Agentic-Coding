@@ -261,6 +261,11 @@ Route 1.
 - Start Kiro CLI with the engine named: `kiro-cli --v3` or `kiro-cli --v2`
   ([repository README](https://github.com/awslabs/aidlc-workflows/blob/main/README.md),
   [2.11.4 release notes](https://github.com/awslabs/aidlc-workflows/releases/tag/v2.11.4)).
+  From Kiro CLI 3.8.1 (December 1, 2026), a V2 session asks before AWS calls
+  that could write a local file or send a request elsewhere, so an unattended
+  `kiro-cli --v2` run can stop on a prompt it did not show before. Watch the
+  first run after you upgrade
+  ([3.8.1 changelog](https://kiro.dev/changelog/cli/3-8-1/)).
 
 Both routes share the success criteria in the
 [challenge lab README](../challenge-lab/README.md). Both follow the same

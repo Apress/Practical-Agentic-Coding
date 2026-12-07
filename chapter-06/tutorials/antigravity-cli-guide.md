@@ -69,6 +69,8 @@ Both Windows installers put `agy.exe` in `%LOCALAPPDATA%\agy\bin` and run `agy i
 | `agy --mode <accept-edits\|auto\|plan>` | Startup execution mode; leave the flag off for `auto` where available (agy 1.5.7 and later). Set `"agentMode": ""` for the default mode (agy 1.4.2 warns on `--mode default`) |
 | `agy --add-dir <path>` | Add a directory to the workspace (repeatable) |
 | `agy plugin import gemini` | Import legacy Gemini CLI extensions as skills/plugins |
+| `agy usage [--output-format json]` | Print your model quota without starting a session. Use it before a long `-p` batch in CI (agy 1.5.22 and later). It needs an account sign-in and is unavailable under a `GEMINI_API_KEY` sign-in |
+| `agy conversations list \| clean \| compact` | Show, delete, or shrink saved conversations (agy 1.5.19 and later) |
 
 Type everyday tasks as prompts:
 
@@ -106,9 +108,9 @@ Type `?` on an empty prompt for the current list. The list grows between release
 | Area | Commands |
 |------|----------|
 | Working state | `/plan` (plan mode), `/diff` (unified diffs), `/tasks` (shell logs), `/rewind` (roll back) |
-| Agents and extensions | `/agents` (subagent activity), `/skills` (loaded skills), `/hooks` (active hooks), `/mcp` (MCP servers) |
+| Agents and extensions | `/agents` (subagent activity), `/skills` (loaded skills), `/hooks` (active hooks), `/mcp` (MCP servers), `/swarm <task>` (worker agents on a shared board, agy 1.5.5 and later), `/swarm board` (the live swarm board) |
 | Session flow | `/resume` (previous thread), `/fork` (parallel session), `/btw` (side question), `/compact` (summarize the conversation to free context) |
-| Housekeeping | `/settings` alias `/config` (settings editor), `/permissions` (preset), `/model` (switch model), `/credits` (remaining credits) |
+| Housekeeping | `/settings` alias `/config` (settings editor), `/permissions` (preset), `/model` (switch model), `/usage` alias `/quota` (quota per model group), `/credits` (remaining AI credits) |
 
 Keyboard shortcuts:
 
@@ -144,6 +146,7 @@ Why these settings matter (the prompt-injection risk): Chapter 6, Section 6.4.
 | `.agents/mcp_config.json` | MCP servers, per workspace |
 | `.agents/rules/` | Workspace governance rules |
 | `.agents/skills/<name>/SKILL.md` | A skill, invoked as `/<name>` |
+| `~/.agents/skills/<name>/SKILL.md` | A personal skill for every workspace, shared with other agents that read this folder (agy 1.5.16 and App 2.36.0 and later). A same-named skill under `~/.gemini` wins |
 | `GEMINI.md` | Workspace context (Gemini CLI heritage) |
 | `AGENTS.md` | Cross-tool context file, shareable across agents |
 

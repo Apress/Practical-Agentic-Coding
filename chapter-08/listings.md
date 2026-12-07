@@ -262,6 +262,10 @@ claude -p "Review the changes in this PR. Check for security issues." \
 
 `-p` runs one prompt and exits; `--output-format json` gives parseable output; add `--permission-mode plan` to keep the run read-only. Used in Challenge Lab 3's CI pipeline.
 
+As of December 7, 2026, a `-p` run without `--bare` loads the project's CLAUDE.md, hooks, and `.mcp.json` servers with no trust prompt, so run it only on code you trust. The Claude Code docs say `--bare`, which skips all of these, will become the `-p` default in a future release. It has not become the default as of Claude Code 2.1.337 (December 4, 2026). Pass `--bare` explicitly when you want that behavior. Bare mode still reads settings files and their permission rules, so `--permission-mode plan` and the allow and deny rules keep working under it. If your CI step relies on CLAUDE.md, pass its rules explicitly with `--append-system-prompt-file`, as Chapter 11's pipeline does in [`github-actions-gates.yml`](../chapter-11/code-examples/github-actions-gates.yml). See [Run Claude Code programmatically](https://code.claude.com/docs/en/headless#start-faster-with-bare-mode).
+
+If your CI step runs `-p` in auto mode, a run in which auto mode could not check an action ends with exit code 1 and a `success` result whose `is_error` is `true` (Claude Code 2.1.337, December 4, 2026, and later). Treat it as a failed gate. `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` keeps `is_error` false, but the run can still exit 1 when the safety check does not run for the session. The listing above uses `--permission-mode plan`, so it is not affected. See the [Claude Code CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md).
+
 ---
 
 ## 8.6 - SupportFlow Hands-on Lab

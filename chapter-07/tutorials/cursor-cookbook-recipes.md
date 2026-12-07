@@ -184,4 +184,6 @@ To run Bugbot on demand, do one of these:
 - Comment `bugbot run` on the pull request.
 - Run the `/review-bugbot` skill from the agent before you push.
 
+If the blocking comment does not appear, comment `bugbot run verbose=true`. Bugbot lists every rule file it loaded and flags any it cut short.
+
 For a fuller version of this file, plus the matching `AGENTS.md` and `.cursor/rules` layout, see Part 5 of [`../hands-on-lab/exercises/exercise-3-governance.md`](../hands-on-lab/exercises/exercise-3-governance.md).

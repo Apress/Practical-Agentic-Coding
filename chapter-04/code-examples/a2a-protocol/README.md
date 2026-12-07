@@ -2,7 +2,7 @@
 
 This directory holds the Agent-to-Agent (A2A) protocol configuration examples from Chapter 4.
 
-> **Note (as of November 7, 2026).** A2A was contributed by Google. The Linux Foundation stewards it as a hosted project of the Agentic AI Foundation (AAIF), alongside MCP and AGENTS.md. Its technical steering committee has nine seats, held by AWS, Bloomberg, Cisco, Google, IBM, Microsoft, Salesforce, SAP, and ServiceNow. The project's [GOVERNANCE.md](https://github.com/a2aproject/A2A/blob/main/GOVERNANCE.md) has the current list. The specification lives at [a2a-protocol.org](https://a2a-protocol.org/).
+> **Note (as of December 7, 2026).** A2A was contributed by Google. The Linux Foundation stewards it as a hosted project of the Agentic AI Foundation (AAIF), alongside MCP, goose, AGENTS.md, Agent Skills (which [joined in October 2026](https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents)), and other hosted projects. Its technical steering committee has nine seats, held by AWS, Bloomberg, Cisco, Google, IBM, Microsoft, Salesforce, SAP, and ServiceNow. The project's [GOVERNANCE.md](https://github.com/a2aproject/A2A/blob/main/GOVERNANCE.md) has the current list. The specification lives at [a2a-protocol.org](https://a2a-protocol.org/).
 
 When to use A2A and why: Chapter 4, Section 4.2.
 

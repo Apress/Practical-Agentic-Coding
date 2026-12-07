@@ -56,6 +56,16 @@ The book and Kiro 1.0 use the names in the first column. A `.kiro.hook` file nee
 
 File-based triggers take a `patterns` list. The list keeps a hook from firing on every file in the tree. The other triggers take no `patterns` key. Kiro's [What's new in IDE 1.0: Hooks](https://kiro.dev/docs/ide/whats-new-v1/hooks/) page has the full mapping, including the session-start trigger.
 
+As of December 7, 2026, Kiro lists triggers the book does not. They exist only in the Kiro 1.0 and later format, so a `.kiro.hook` file cannot use them:
+
+- **Pre Task Execution** and **Post Task Execution**: run before and after a spec task. Use them to check a task's preconditions or run its tests.
+- **Pre Compaction** and **Post Compaction**: run around context compaction. Introduced in Kiro IDE 1.4.121 and Kiro CLI 3.1 (November 2026).
+- **Permission Request**: runs a command just before Kiro would ask you to approve a tool call, and can allow or deny it. It cannot override a deny rule. Introduced in Kiro IDE 1.4.236 and Kiro CLI 3.4 (November 2026).
+- **Subagent Stop** and **Session End**: Kiro CLI V3 only.
+- **Prompt Submit** hooks can stop a prompt before it reaches the model. In a V3 session, print `{"decision":"block"}` or exit with code 2. Introduced in Kiro CLI 3.7 (November 2026).
+
+A Pre Tool Use hook can also replace a tool call's input before it runs (Kiro IDE 1.4.236, Kiro CLI 3.4). See [Hook types](https://kiro.dev/docs/hooks/types/).
+
 Kiro 1.0 cannot create new manual hooks. An existing `userTriggered` hook such as `docs-sync.kiro.hook` still runs from the play button in the AGENT HOOKS panel. For a new on-demand workflow, Kiro's documentation recommends a steering file with `inclusion: manual`. Run it as a `/<filename>` slash command. Phase 4 of the hands-on lab shows one.
 
 ## Available Examples

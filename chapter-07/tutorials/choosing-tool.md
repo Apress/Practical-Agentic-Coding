@@ -37,7 +37,7 @@ Time saved varies widely by team and task mix. Measure your own baseline before 
 3. Install Copilot in your preferred IDE.
 4. Set up team governance.
 
-Tip: both tools read `AGENTS.md` in the project root. Keep shared standards there.
+Tip: both tools read `AGENTS.md` in the project root. Keep shared standards there. If the repo also has a `CLAUDE.md` for Claude Code (Chapter 8), note that Cursor reads it like `AGENTS.md` and always applies it. Do not duplicate the shared standards in both files. See [Rules](https://docs.grok.com/build/agents-window/help/customization/rules).
 
 ### Running both
 

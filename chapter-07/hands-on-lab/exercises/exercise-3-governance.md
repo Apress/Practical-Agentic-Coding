@@ -335,6 +335,8 @@ Bugbot reviews pull requests against natural-language rules in `.cursor/BUGBOT.m
 - Comment `bugbot run` on a pull request.
 - Or run the `/review-bugbot` skill from the agent before you push.
 
+If the blocking comment does not appear, comment `bugbot run verbose=true`. Bugbot lists every rule file it loaded and flags any it cut short.
+
 Project rules in `.cursor/rules/` do not apply to Bugbot runs. Create `.cursor/BUGBOT.md`:
 
 ```markdown

@@ -1,5 +1,47 @@
 # Changelog
 
+## v1.1.0: Part II capability updates, December 7, 2026
+
+A feature release for Chapters 4 to 8. It adds the capabilities each tool shipped between the book's cut-off and December 7, 2026, to the "Go further" lists and the quick references, with one first-party link per item. Features a vendor still labels preview or experimental sit in dated notes instead. Every item was checked against vendor documentation and release notes, then re-checked by a second pass before it was applied. Nothing in the labs changed.
+
+Chapter 4:
+
+- Skills over MCP: Claude Code 2.1.331 and VS Code 1.147 support it in interactive sessions. A dated note lists which plans, sign-in methods, and surfaces have it.
+- Agent Skills is an Agentic AI Foundation project since October 2026. The A2A note names the foundation's other hosted projects.
+- A2A CLI: local card files, the install script, and OAuth sign-in (v0.5.0). A new `a2a-serve` bullet (v0.1.0, macOS and Linux) for testing against a local agent.
+
+Chapter 5:
+
+- Enterprise Management is generally available: one policy in Kiro Governance Language for the IDE, CLI, Web, and Crew, with the client minimums and the OpenTelemetry event timing.
+- Kiro for VS Code, shared Kiro Crews, memory sync across devices and Kiro Web, and remote development (Connect to Host, Reopen in Container) join the Go further list.
+- Dated notes cover Amazon Ergo in Kiro, the Kiro reviewer, Kiro Mobile, the Effort slider, Workspace Trust hardening, organization sign-in for MCP servers, and Powers from GitLab URLs.
+- The hooks README lists the trigger types Kiro added, including Prompt Submit blocking.
+- The daily briefing agent README notes Amazon Ergo on Bedrock. The Chapter 14 AI-DLC note records the Kiro CLI 3.8.1 prompt before certain V2 AWS calls.
+
+Chapter 6:
+
+- Go further list: the Orchestrator (planner and executor models), `pluginControls` for organizations, Stop hook continuation state, the PreToolUse fail-open change in agy 1.5.25, Eclipse among the IDE extensions.
+- Swarm (`/swarm`) sits in a dated note because Google labels it preview.
+- CLI guide: `agy usage`, `/usage`, and `agy conversations` rows; the user-global `~/.agents/skills` folder.
+- Setup tutorial: Claude Sonnet 5.5 and Opus 5.5 on paid plans with their separate quota.
+
+Chapter 7:
+
+- Cursor: multiplayer Projects, multiplayer cloud agents started from Slack, Teams, Linear, Jira, or GitHub, the `cursor-agent worker` commands, glob-scoped team rules, `CLAUDE.md` read as an always-applied rules file, extension install cooldowns, the Grok Build Router modes, and `bugbot run verbose=true`. The Cursor IDE 3.x release notes are no longer published, so items that depended on them carry no version tag.
+- GitHub Copilot: Adaptive review effort, secret detection, dependency and license scans, Repository insights, `strictPluginOnlyCustomization` and team plugin defaults, connectors, browser use, per-user pull request counts in the usage metrics API, and bring-your-own-model setup in VS Code. Copilot Evals sits in a dated note because GitHub labels it public preview.
+- Chapter 15's ROI worksheet notes the per-model token counts in the AI credit usage API.
+
+Chapter 8:
+
+- Go further list: the PreSkillShellCommand hook event and fail-closed MCP tool hooks.
+- Dated notes: the announced `--bare` default for `claude -p` (not shipped as of 2.1.337), the exit-1 behavior when auto mode cannot check an action, managed-marketplace auto-update, skills served by MCP servers with their scope limits, `/autocompact`, `claude mcp add --web`, piping MCP server JSON on stdin, and `/status` reporting unmatched hook matchers.
+- Additional Resources cites the Agent Skills announcement and governance for the foundation.
+
+Chapter 12 and Chapter 16:
+
+- The model access policy note states that Amazon's own models, such as Amazon Ergo, are served on `bedrock-runtime` only.
+- `chapter-16/UPDATES.md` gains four entries: Agent Skills joins the Agentic AI Foundation, Kiro Enterprise Management, Antigravity's Orchestrator and swarms, and headless Claude Code runs. The MCP skills entry names the clients that support it.
+
 ## v1.0.2: dependency and link fixes, December 7, 2026
 
 - Chapter 6: refreshed `moneymind/package-lock.json` to clear the open security advisories that had a compatible fix. Next.js moves to 15.5.29, Genkit to 1.44.0, Genkit CLI to 1.46.0, and the transitive packages (cross-spawn, websocket-driver, ws, adm-zip, hono, fast-xml-parser, and others) to patched releases. `package.json` gains an `overrides` block for `postcss` and `uuid`. Advisories in packages pinned by Genkit 1.44 (OpenTelemetry 1.25, Zod 3) and in the Jest and Google Cloud toolchains stay open until those projects release fixes. Verified with `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, and a Genkit server start on Node.js 24.

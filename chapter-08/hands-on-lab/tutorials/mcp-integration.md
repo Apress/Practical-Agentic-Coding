@@ -36,7 +36,11 @@ Scopes:
 
 Local and user entries live in `~/.claude.json`.
 
+As of December 7, 2026, a remote server can also be added to your claude.ai account as a connector, outside the three scopes above. Run `claude mcp add --web <name> https://<server-url>` from your terminal. It needs a claude.ai login on a Pro, Max, or Ultra plan (Claude Code 2.1.330 or later) or on a Team or Enterprise plan (2.1.332 or later). Use it for servers you want on every machine you sign in from. Keep project servers in `.mcp.json`. The connector lives on your claude.ai account, so your Claude Code configuration does not change and `claude mcp remove` cannot remove it. Remove it at claude.ai/customize/connectors. See [Add a connector from your terminal](https://code.claude.com/docs/en/mcp#add-a-connector-from-your-terminal).
+
 To keep a token out of a checked-in file, write `${VAR}` references into `.mcp.json` by hand, as the examples below do.
+
+As of December 7, 2026, you can also register a server whose JSON holds a token without typing the token on the command line. From a terminal outside a Claude Code session, pipe the JSON in with `cat server.json | claude mcp add-json <name> -` (Claude Code 2.1.327 or later). Pass the object inside `mcpServers`, not the wrapper. Delete `server.json` afterward. Local and user scope keep the token in `~/.claude.json`, outside the repository. See [Add MCP servers from JSON configuration](https://code.claude.com/docs/en/mcp#add-mcp-servers-from-json-configuration).
 
 To configure a server by hand, create `.mcp.json` at the project root. Do not put MCP servers in `.claude/settings.json`. That file holds permissions and hooks.
 

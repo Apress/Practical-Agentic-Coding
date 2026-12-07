@@ -324,8 +324,9 @@ echo "Tests complete"
 1. Make the file executable: `chmod +x .claude/hooks/script.sh`.
 2. Check that the path in settings.json uses `"$CLAUDE_PROJECT_DIR"`.
 3. Run `/hooks` in a session. It lists the hooks Claude Code loaded.
-4. Check that jq is installed.
-5. Test the hook by hand (see Manual Testing above).
+4. Run `/status`. From Claude Code 2.1.327 (November 2026) it lists hook matchers that never match, ignored permission settings, and broken skill, agent, or command files.
+5. Check that jq is installed.
+6. Test the hook by hand (see Manual Testing above).
 
 ### Hook Blocking Unexpectedly
 

@@ -36,6 +36,8 @@ Each hook has two parts:
 | `PostFileDelete` | File is removed | Cleanup tasks |
 | Manual Trigger | Manual execution | On-demand operations |
 
+As of December 7, 2026, Kiro has more triggers than this table, including Pre and Post Task Execution for spec tasks and Permission Request. See [`../../code-examples/hooks/README.md`](../../code-examples/hooks/README.md#trigger-types).
+
 ### Hook Configuration Format
 
 The JSON in this exercise uses the `.kiro.hook` layout from Kiro IDE 0.x. The hooks this chapter ships use the same layout. That layout names the triggers differently from the book and from Kiro 1.0:

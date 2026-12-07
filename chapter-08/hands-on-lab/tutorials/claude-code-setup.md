@@ -116,10 +116,13 @@ Claude reads your project and creates a starter CLAUDE.md. It contains:
 | `/help` | Show available commands |
 | `/usage` | Show token usage and limits (`/cost` also works) |
 | `/compact` | Compress conversation |
+| `/autocompact [auto\|<tokens>]` | Set how full the context gets before Claude Code compacts on its own. On most current 1M-context models the default, `auto`, compacts near 400K tokens to keep long sessions cheaper. `/autocompact 1M` uses the full window for the current model. |
 | `/resume` | Continue previous session |
 | `/rewind` | Roll back to a checkpoint |
 | `/effort` | Set reasoning depth |
 | `/model` | Switch models |
+
+As of December 7, 2026, the 400K auto-compact default on 1M-context models is a cost control. It applies to `-p` and SDK runs too. Section 8.5 explains why compaction matters. `/autocompact` needs Claude Code 2.1.221 or later. The 400K default arrived in 2.1.334 (December 2026). To set the window per model in a settings file, managed settings included, use `modelSettings.autoCompactWindow`. See [Model configuration](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model).
 
 ## Configuration
 

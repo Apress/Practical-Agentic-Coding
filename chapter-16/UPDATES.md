@@ -62,7 +62,7 @@ This file covers changes in the industry. Corrections to book content go in [err
 ### 2026-10: Gemini 4 Argon becomes Google's flagship reasoning model
 
 - **Area:** models
-- **What changed:** Google released Gemini 4 Argon (`gemini-4-argon`) to general availability on October 13, 2026. The Gemini API documentation calls it Google's flagship reasoning model. Antigravity offers it on Google AI Pro (paid, or a trial on eligible premium devices), Ultra, and Enterprise plans. Genkit's `googleAI` plugin lists it from Genkit 1.43.0. Sources: [ai.google.dev/gemini-api/docs/changelog](https://ai.google.dev/gemini-api/docs/changelog), [antigravity.google/docs/models](https://antigravity.google/docs/models), [Genkit JS 1.43.0](https://github.com/genkit-ai/genkit/releases/tag/genkit%401.43.0).
+- **What changed:** Google released Gemini 4 Argon (`gemini-4-argon`) to general availability on October 13, 2026. The Gemini API documentation calls it Google's flagship reasoning model. Antigravity offers it on Google AI Pro (paid, or a trial on eligible premium devices), Ultra, and Enterprise plans. Genkit's `googleAI` plugin lists it from Genkit 1.43.0. Sources: [ai.google.dev/gemini-api/docs/changelog](https://ai.google.dev/gemini-api/docs/changelog), [antigravity.google/docs/models](https://antigravity.google/docs/models/), [Genkit JS 1.43.0](https://github.com/genkit-ai/genkit/releases/tag/genkit%401.43.0).
 - **Chapters affected:** Chapter 6, Sections 6.1, 6.3, 6.5, and 6.6 (model tiers). The book describes tiers rather than model names, so its guidance holds. Where it asks for a Pro-class or thinking-tier model, pick the deepest reasoning model your plan lists. The Genkit plugin lists the `gemini-flash-latest` and `gemini-pro-latest` aliases that the MoneyMind prompts use. Run the Section 16.6 checks before you adopt it. Update, December 7, 2026: Gemini 4 Argon left Antigravity's Pro and Ultra plans on November 30, 2026 (Enterprise keeps it), and the Gemini API deprecated `gemini-4-argon` on December 1, 2026. See the 2026-12 entry below.
 
 ### 2026-10: Cursor releases its Agent SDK
@@ -74,8 +74,14 @@ This file covers changes in the industry. Corrections to book content go in [err
 ### 2026-10: MCP servers can serve Agent Skills
 
 - **Area:** protocols
-- **What changed:** On October 23, 2026, version 2.4.0 of the official MCP TypeScript SDK implemented the Skills over MCP extension (SEP-2640), With it, an MCP server can publish folders of Agent Skills (a SKILL.md file plus supporting files). Clients list and read them through MCP resources. Like every MCP extension, it stays off until both client and server opt in. Client support varies. Sources: [modelcontextprotocol.io/extensions/overview](https://modelcontextprotocol.io/extensions/overview), [modelcontextprotocol.io/extensions/skills/overview](https://modelcontextprotocol.io/extensions/skills/overview), [TypeScript SDK v2.4.0](https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.4.0).
+- **What changed:** On October 23, 2026, version 2.4.0 of the official MCP TypeScript SDK implemented the Skills over MCP extension (SEP-2640). With it, an MCP server can publish folders of Agent Skills (a SKILL.md file plus supporting files). Clients list and read them through MCP resources. Like every MCP extension, it stays off until both client and server opt in. Claude Code (v2.1.331, November 2026) and VS Code (1.147, November 2026) support it in interactive sessions. Other clients vary, and availability in Claude Code depends on plan and sign-in method (see the Chapter 4 list). Sources: [modelcontextprotocol.io/extensions/overview](https://modelcontextprotocol.io/extensions/overview), [modelcontextprotocol.io/extensions/skills/overview](https://modelcontextprotocol.io/extensions/skills/overview), [TypeScript SDK v2.4.0](https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.4.0).
 - **Chapters affected:** Chapter 4, Section 4.2; Chapter 7, Section 7.2; Chapter 8, Section 8.4. See the ["Go further with MCP and A2A" list](../chapter-04/README.md#go-further-with-mcp-and-a2a) for details. The book's guidance holds as written. Skills checked into the repository still load the way the chapters show. This extension adds a way to share one set across many repositories.
+
+### 2026-10: Agent Skills joins the Agentic AI Foundation
+
+- **Area:** protocols
+- **What changed:** On October 22, 2026, the Agent Skills format (the `SKILL.md` skill folders at agentskills.io, originally released by Anthropic) became a hosted project of the Linux Foundation's Agentic AI Foundation, alongside MCP, goose, AGENTS.md, and other hosted projects. Source: [AAIF announcement](https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents).
+- **Chapters affected:** Chapter 4, Section 4.2, and Chapter 8, Section 8.4. The book describes Agent Skills as an open format released by Anthropic. Stewardship has moved to the foundation. The book's guidance holds as written.
 
 ### 2026-10: GitHub Copilot becomes one connected cloud session
 
@@ -115,6 +121,12 @@ This file covers changes in the industry. Corrections to book content go in [err
 - **What changed:** On November 4, 2026, Kiro introduced credit pooling, labeled Credit sharing in the Kiro console. Each Kiro Enterprise seat adds its monthly credits to one shared pool. Admins cap usage per user, per group, or per profile. At introduction it was the only option for Kiro profiles created from then on. Existing customers switch with a one-way wizard that cancels each user's individual subscription. Sources: [kiro.dev/changelog/general/credit-pooling](https://kiro.dev/changelog/general/credit-pooling/), [kiro.dev/docs/enterprise/credit-pooling](https://kiro.dev/docs/enterprise/credit-pooling/).
 - **Chapters affected:** Chapter 15, Section 15.7 (price a Kiro rollout as seats plus pooled credits instead of per-user plans) and Chapter 14 (set group limits for each pilot team). See the ["Go further with Kiro" list](../chapter-05/README.md#go-further-with-kiro) for details. Chapter 5, Section 5.1 holds as written. Credits remain the unit, and each model has its own credit cost.
 
+### 2026-11: Kiro Enterprise Management becomes generally available with policy as code
+
+- **Area:** tools
+- **What changed:** On November 30, 2026, Kiro made Enterprise Management generally available. Admins write one policy in Kiro Governance Language (a YAML format) in the AWS console, with the AWS CLI, or with the API. Kiro applies it in the IDE, the CLI, Kiro Web, and Kiro Crew, including steering files, Skills, and Powers distributed to every developer. The same day, memory sync across devices and shared Kiro Crews for teams arrived, and the Kiro for VS Code extension (November 20, 2026) extended the `.kiro/` workflow to VS Code. Sources: [kiro.dev/changelog/general/enterprise-management-generally-available](https://kiro.dev/changelog/general/enterprise-management-generally-available/), [kiro.dev/docs/enterprise/enterprise-management](https://kiro.dev/docs/enterprise/enterprise-management/), [kiro.dev/blog/kiro-for-vs-code](https://kiro.dev/blog/kiro-for-vs-code/).
+- **Chapters affected:** Chapter 5, Sections 5.4, 5.5, and 5.8. The book's guidance holds as written. Global steering as the chapter describes it now has an organization-wide form in distributed steering. The ["Go further with Kiro" list](../chapter-05/README.md#go-further-with-kiro) has the details.
+
 ### 2026-11: Kiro renames Autopilot to Accept file changes
 
 - **Area:** tools
@@ -148,7 +160,7 @@ This file covers changes in the industry. Corrections to book content go in [err
 ### 2026-11: Antigravity changes its Gemini model lineup by plan
 
 - **Area:** models
-- **What changed:** On November 30, 2026, Gemini 3.8 Flash left the Antigravity Free, Plus, Pro, and Ultra plans, and Gemini 4 Argon left Pro and Ultra. Both remain on Enterprise. Gemini 4 Hydrogen is now the only Gemini model on Free and Plus, and the default there. Paid plans get Gemini 4 Neon, Gemini 4 Carbon, and the Orchestrator, and Claude Sonnet 5.5 and Claude Opus 5.5 replaced the Claude 4.6 models with a separate quota. No Gemini 4 model carries a Flash or Pro name. Source: [antigravity.google/docs/models](https://antigravity.google/docs/models).
+- **What changed:** On November 30, 2026, Gemini 3.8 Flash left the Antigravity Free, Plus, Pro, and Ultra plans, and Gemini 4 Argon left Pro and Ultra. Both remain on Enterprise. Gemini 4 Hydrogen is now the only Gemini model on Free and Plus, and the default there. Paid plans get Gemini 4 Neon, Gemini 4 Carbon, and the Orchestrator, and Claude Sonnet 5.5 and Claude Opus 5.5 replaced the Claude 4.6 models with a separate quota. No Gemini 4 model carries a Flash or Pro name. Source: [antigravity.google/docs/models](https://antigravity.google/docs/models/).
 - **Chapters affected:** Chapter 6, Sections 6.1, 6.3, and 6.6. The book describes model tiers rather than fixed names, so its guidance holds. Where it says the Flash-class model, pick Gemini 4 Hydrogen on Free and Plus. The repository's Chapter 6 setup notes list the current picker.
 
 ### 2026-12: Amazon Ergo, an open-weights model for software engineering
@@ -174,3 +186,15 @@ This file covers changes in the industry. Corrections to book content go in [err
 - **Area:** billing
 - **What changed:** On December 8, 2026, Sentry removes Seer Code Review. Automatic reviews and `@sentry review` stop on that date. Autofix, the Seer feature the book covers, stays. On the same date, Seer billing moves from active-contributor pricing to usage-based credits held in a Seer Wallet, which has a daily spend limit. Source: [docs.sentry.io/product/ai-in-sentry/seer](https://docs.sentry.io/product/ai-in-sentry/seer/).
 - **Chapters affected:** Chapter 11, Sections 11.2 and 11.5. The book's guidance on Seer Autofix holds. Size the "adopt" side of the Section 11.2 trade-off on credits, and set the wallet's daily limit before you turn Seer on for a team.
+
+### 2026-12: Antigravity adds the Orchestrator, swarms, and Claude 5.5 partner models
+
+- **Area:** tools
+- **What changed:** Antigravity's model selector and the agy `/model` command gained an Orchestrator that plans on a top reasoning model and executes on a faster one (agy 1.5.10, November 17, 2026; App 2.34.0, November 20, 2026). `/swarm <task>` turns a conversation into a coordinator with parallel worker agents on a shared board (agy 1.5.5, November 10, 2026; App 2.31.0, November 9, 2026; Google labels it preview). Paid Google AI Pro, Ultra, and Enterprise plans list Claude Sonnet 5.5 and Opus 5.5 (thinking) with a separate quota. `agy usage` reports quota from a script (agy 1.5.22, December 2, 2026), and user or workspace PreToolUse hooks fail open on execution errors (agy 1.5.25, December 5, 2026). Sources: [antigravity.google/docs/models](https://antigravity.google/docs/models/), [antigravity.google/docs/swarm](https://antigravity.google/docs/swarm/), [agy changelog](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md).
+- **Chapters affected:** Chapter 6, Sections 6.3 and 6.4. The book's tier-based model guidance holds. The Orchestrator does the Pro-class and Flash-class split from Section 6.3 inside one task. Readers who wrote a PreToolUse gate that relied on a crashing hook to block a call must now exit 0 with `{"decision": "deny"}`. The chapter-06 README "Go further" list and the CLI guide carry the details.
+
+### 2026-12: Headless Claude Code runs move toward bare mode and fail on unchecked actions
+
+- **Area:** tools
+- **What changed:** The Claude Code docs say `--bare`, which skips CLAUDE.md, hooks, skills, subagents, MCP servers, and auto memory, will become the default for `claude -p` in a future release. As of 2.1.337 (December 4, 2026) it is still opt-in, and a plain `-p` run loads a project's hooks and `.mcp.json` servers with no trust prompt. From 2.1.337, a `-p` run in auto mode that could not check an action exits 1 with `is_error: true`.
+- **Chapters affected:** Chapter 8, Section 8.5 and Challenge Lab 3, and Chapter 11, Sections 11.2 and 11.5. The book's guidance holds. Pass `--bare` explicitly in CI, pass CLAUDE.md rules with `--append-system-prompt-file` when a gate needs them, and treat exit 1 from an auto-mode run as a failed gate. The repository's Chapter 8 listings note has the details.

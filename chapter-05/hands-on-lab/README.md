@@ -113,7 +113,7 @@ Then open the folder in Kiro and trust it:
 4. Run **Developer: Reload Window**.
 5. Check that the Kiro (ghost) icon in the left rail shows SPECS and AGENT HOOKS. Powers have their own panel, the ghost icon with a lightning bolt.
 
-Kiro opens a folder you have not trusted in Restricted Mode, without asking. In Restricted Mode it ignores the starter's steering files and `.kiro/settings/mcp.json`. It does not run hooks. It asks before every command.
+Kiro opens a folder you have not trusted in Restricted Mode, without asking. In Restricted Mode it ignores the starter's steering files and `.kiro/settings/mcp.json`. It does not load custom agents, Skills, or workspace workflows, and it does not run hooks. It asks before every command, MCP tool call, and Power activation.
 
 If the panels do not show, Kiro has not recognized the folder as a project. Check that `.kiro/` came across with the copy.
 
@@ -179,7 +179,7 @@ The folder you copied should already register as a Kiro project. To start from a
 
 #### Step 2: Enter the vibe prompt
 
-1. Leave model selection on "Auto". Kiro picks a model based on the prompt.
+1. Leave model selection on "Auto". Kiro picks a model based on the prompt. As of December 7, 2026, Kiro also lists Amazon Ergo, Amazon's open-weight model, as an Experimental preview on paid plans at a 1.2x credit multiplier. Auto does not route to Experimental models, so Auto never picks it. Leave Auto for the lab. If you try Ergo for a side task, it takes text only and runs in the US geography. See [Available models](https://kiro.dev/docs/models/available-models/#amazon-ergo).
 2. Open the permission mode menu in the chat input and choose **Supervised**. As of December 7, 2026, the menu offers Supervised, Accept file changes, and Approve for me. Accept file changes is the mode the book calls Auto-Pilot. Kiro applies file edits without stopping for per-change review. Kiro IDE releases before 1.4.154, and chats where Approve for me is not available, show an Autopilot switch instead. Set it to Supervised.
 
 Kiro's [Accept file changes page](https://kiro.dev/docs/ide/chat/autopilot/) replaces the book's footnote 18 link.

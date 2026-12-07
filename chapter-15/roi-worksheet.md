@@ -23,6 +23,8 @@ Include every category. Definitions and the rows budgets most often miss: Table 
 
 Interactive and unattended agent usage are often metered as separate billing streams. If your vendor splits them, give each its own row.
 
+Where the vendor exposes token counts by model, pull them with the same export. As of December 7, 2026, GitHub's AI credit usage endpoints return per-model input, output, image, and cache token counts for usage from December 1, 2026 ([GitHub changelog](https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/)). Report them as team totals (Chapter 15, Section 15.4).
+
 Check which account each stream bills to. As of December 7, 2026: from December 30, 2026, Copilot code review bills to the organization by default unless you choose Member ([GitHub changelog](https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/)).
 
 ## Step 2: Total value, per quarter

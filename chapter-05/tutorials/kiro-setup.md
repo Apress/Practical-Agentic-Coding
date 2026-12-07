@@ -7,7 +7,7 @@ This guide installs and configures Kiro, the agentic IDE that Chapter 5 uses. At
 > - The filesystem and memory MCP servers in `../code-examples/mcp-configs/development-tools.json` require Node.js 24 or later. On older Node, npm first prints an `npm warn EBADENGINE` Unsupported engine block.
 > - Kiro opens a folder you have not trusted in Restricted Mode, without asking. In Restricted Mode it does not load the folder's steering files or MCP configuration, and it does not run the folder's hooks. Trust the folder before you start (see [Step 2: Open in Kiro](#step-2-open-in-kiro)).
 
-For the latest install steps, see Kiro's own [installation guide](https://kiro.dev/docs/getting-started/installation/) and the [Kiro documentation](https://kiro.dev/docs/).
+For the latest install steps, see Kiro's own [installation guide](https://kiro.dev/docs/getting-started/installation/) and the [Kiro documentation](https://kiro.dev/docs/). If you work in VS Code, Kiro also ships as a VS Code extension (see "Go further with Kiro" in the [chapter README](../README.md#go-further-with-kiro)). The lab steps assume the Kiro IDE.
 
 ## Prerequisites
 
@@ -117,6 +117,10 @@ Open Kiro Settings (Cmd/Ctrl + ,). The settings tree changes between Kiro releas
 Leave model selection on **Auto**. The lab assumes Auto. The available models and their credit costs are listed at [kiro.dev/docs](https://kiro.dev/docs/). The lineup changes, so check there.
 
 When to override Auto and why: Chapter 5, Section 5.3.
+
+As of December 7, 2026, the model list also includes Amazon Ergo as an Experimental preview. Auto does not route to Experimental models. Phase 1 of the lab README has the details.
+
+As of December 7, 2026, when you pick a model yourself you can also set its reasoning effort. Lower effort gives faster, shorter answers and uses fewer credits. Higher effort spends more tokens on hard problems. In the IDE, open the Model panel from the model button in the chat input and choose a level with the Effort slider. In Kiro CLI, set Effort under `/model`, or run `/effort <level>` for the current session. Auto manages this for you, so the lab does not need it. See [Reasoning effort](https://kiro.dev/docs/models/effort/).
 
 #### Context
 

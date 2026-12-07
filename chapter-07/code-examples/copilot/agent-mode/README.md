@@ -102,7 +102,7 @@ Then run tests to ensure nothing broke.
 ### Tool Use
 - **Terminal**: Run commands, view output
 - **File System**: Read, write, create files
-- **Browser**: Navigate, fill forms (in supported environments)
+- **Browser**: Navigate, fill forms, and test your web app in Chrome or Edge (Edge also needs Chrome installed). This needs the GitHub Copilot browser extension, Node.js 22 or later, and a Copilot harness session on your own machine. In VS Code, turn on `chat.agentHost.browserUse.enabled` (**Enable Browser Use** in Settings). In Copilot CLI, run `/plugin enable browser-use`. See [Browser use](https://blog.github.com/changelog/2026-11-17-let-github-copilot-interact-with-your-browser/).
 - **Git**: Commit, push, create branches
 
 ### Self-Correction Loop

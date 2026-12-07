@@ -10,7 +10,7 @@ For the latest install steps, see Google's own guide at [antigravity.google/docs
 >
 > - The IDE calls the book's Secure Mode **Strict mode**.
 > - On 2.0 builds, the Agent Manager is a standalone app and is the primary entry point. Your build may still show an in-IDE Agent Manager view. Every manager step in the lab works the same in the standalone app.
-> - As of December 7, 2026, Antigravity's Gemini 4 models carry no Flash or Pro names. A fast everyday-coding model (Gemini 4 Hydrogen) fills the Flash-class rows of the table below. On paid plans, a top reasoning model (Gemini 4 Neon or Carbon) or the Orchestrator fills the Pro-class rows. On the Free and Google AI Plus plans the fast model is the only Gemini model, so use it with the High thinking level where the table says Pro-class. Gemini 3.8 Flash left the Free, Plus, Pro and Ultra plans and Gemini 4 Argon left Pro and Ultra on November 30, 2026. Both remain on Enterprise, where the Flash- and Pro-named Gemini 3 models also remain. [antigravity.google/docs/models](https://antigravity.google/docs/models) lists the models each plan includes.
+> - As of December 7, 2026, Antigravity's Gemini 4 models carry no Flash or Pro names. A fast everyday-coding model (Gemini 4 Hydrogen) fills the Flash-class rows of the table below. On paid plans, a top reasoning model (Gemini 4 Neon or Carbon) or the Orchestrator fills the Pro-class rows. On the Free and Google AI Plus plans the fast model is the only Gemini model, so use it with the High thinking level where the table says Pro-class. Gemini 3.8 Flash left the Free, Plus, Pro and Ultra plans and Gemini 4 Argon left Pro and Ultra on November 30, 2026. Both remain on Enterprise, where the Flash- and Pro-named Gemini 3 models also remain. Paid Google AI Pro (not the trial), Ultra and Enterprise also list Claude Sonnet 5.5 and Opus 5.5 (thinking), which draw on a separate quota. [antigravity.google/docs/models](https://antigravity.google/docs/models/) lists the models each plan includes.
 
 ## Before You Start
 
@@ -63,6 +63,7 @@ Open the model selector in the chat panel (or Antigravity Settings, depending on
 - Pick the exact model names from the list your account shows. Do not copy them from a doc. They change between releases, and a stale pin either fails or silently downgrades you.
 - Genkit prompt files pin their own models separately, in `prompts/*.prompt`.
 - On the Free and Google AI Plus plans, see the update note at the top of this page.
+- Partner models (Claude) on paid plans have their own quota. Check View Usage in the model selector before a long task.
 
 ### Enable Secure Mode (Optional)
 

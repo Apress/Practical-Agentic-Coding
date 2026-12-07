@@ -11,7 +11,9 @@ the platform layer").
 > `bedrock-mantle:CreateInference`. The model is named in the
 > `bedrock-mantle:Model` condition key instead of a resource ARN. So the AWS
 > template has a second statement. It denies that action for every model ID
-> outside the allowlist.
+> outside the allowlist. As of December 7, 2026, Amazon's own models, such as
+> Amazon Ergo (`amazon.ergo-1.0`), are served on `bedrock-runtime` only, so the
+> first statement covers them.
 
 | File | Cloud | Mechanism |
 |------|-------|-----------|

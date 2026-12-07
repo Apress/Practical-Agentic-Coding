@@ -44,6 +44,7 @@ Cursor merges every rule that applies. When two rules conflict, the earlier sour
 | Cursor Dashboard | Organization | Org-wide team rules; can be marked enforced |
 | `.cursor/rules/*.mdc` | Project folder | Targeted, version-controlled rules |
 | `AGENTS.md` | Project root | Simple project rules (also read by Copilot) |
+| `CLAUDE.md` | Project root | Read like `AGENTS.md` and always applied, whatever its frontmatter says |
 
 A rule can ship supporting files next to it:
 
@@ -165,7 +166,7 @@ git commit -m "Add Cursor rules for project standards"
 
 ## Enforced Team Rules
 
-Team rules are available on Cursor's Team and Enterprise plans. Manage them in the Cursor Dashboard. They apply across the organization. When an admin marks a rule **"Enforce this rule"**, developers cannot switch it off.
+Team rules are available on Cursor's Team and Enterprise plans. Manage them in the Cursor Dashboard. They apply across the organization. When an admin marks a rule **"Enforce this rule"**, developers cannot switch it off. A team rule can carry a glob pattern such as `**/*.py`. It then loads only when a matching file is in context.
 
 ## Troubleshooting
 

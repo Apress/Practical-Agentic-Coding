@@ -415,7 +415,7 @@ The defects in challenge 1 are intentional. The Phase 5 verification run finds t
    - `matcher` is a string such as `"Bash"`, not an object.
    - The hook `command` starts with `"$CLAUDE_PROJECT_DIR"`, not a relative path. Hooks run in the session's current directory, and that directory moves when Claude runs `cd`.
 
-   Run `/hooks` in a session to list what Claude Code loaded.
+   Run `/hooks` in a session to list what Claude Code loaded. Run `/status` as well. From Claude Code 2.1.327 (November 2026) it lists hook matchers that never match and ignored permission settings.
 4. **Hook times out**: `timeout` is in **seconds**. `10` means ten seconds.
 5. **API key errors**: Set `API_KEY` in `.env`, or use the default `demo-key-12345`.
 6. **Port 8000 already in use**: Stop the other process, or change the published port in `docker-compose.yml`.

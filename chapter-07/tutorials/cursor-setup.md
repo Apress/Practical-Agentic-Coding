@@ -51,11 +51,15 @@ If migrating from VS Code:
 
 Cursor installs extensions from the Open VSX registry. It does not use the VS Code Marketplace, so a few Marketplace-only extensions may be missing.
 
+Treat each extension ID like a dependency. After the import, check the publisher of each extension and remove the ones you do not need or do not trust. To delay extension updates, set `extensions.installCooldownHours` in your settings. Team admins can set this for everyone under **Team settings > Security & automation > Marketplace install cooldown**. See [Extensions](https://docs.grok.com/build/agents-window/help/customization/extensions).
+
 ### Choose AI Model
 
 1. Open the model picker at the top of the chat or agent panel. You can also press Cmd+/ (Ctrl+/ on Windows/Linux) to cycle through models.
 2. Pick a model. Your choice carries over to new chats until you change it.
 3. If you are unsure, pick **Auto** if your plan offers it. As of November 7, 2026, Plus does not. Otherwise pick Composer, one of Cursor's own models.
+
+On Teams and Enterprise plans, Auto has an **Optimize For** setting in the model picker. **Cost** draws from your plan's included usage. **Balance** and **Intelligence** bill at the price of the model each request goes to and use your limits faster. Start with Cost for the labs. See [Grok Build Router](https://docs.grok.com/build/agents-window/cursor-router).
 
 The model list depends on your plan and changes often. To add your own API keys, go to **Cursor Settings > Models**.
 
@@ -156,7 +160,7 @@ Cursor's keyboard-shortcuts reference page lists the Cmd+I and Cmd+L pair the ot
 1. Go to [cursor.com/dashboard](https://cursor.com/dashboard).
 2. Click **Create Team**. From an existing account, click **Upgrade to Teams**.
 3. Invite team members.
-4. Configure team rules in the dashboard. A team rule is free-form text with no frontmatter. For example:
+4. Configure team rules in the dashboard. A team rule is free-form text with no frontmatter. You can set a glob pattern (for example `**/*.py`) so the rule loads only when a matching file is in context. Without one, it applies to every conversation. For example:
 
 ```text
 Security requirements:

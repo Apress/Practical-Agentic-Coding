@@ -214,6 +214,8 @@ Update .gitignore for anything the scan flags as generated.
 
 Compare the two halves. The Kiro hook can read intent. The pre-commit gate cannot, but it also cannot be talked out of blocking. Decide which one you would trust as the last line of defense. Write down why you might keep both.
 
+As of December 7, 2026, Kiro reviewer (a preview feature) gives you a third option. It reviews the whole branch before the pull request, with `REVIEW_RULES.yaml` for the checks you want every time. See the dated note under "Go further with Kiro" in the [chapter README](../README.md#go-further-with-kiro).
+
 ---
 
 ## Challenge 4: Agent Steering (Generate and Tune)
@@ -291,6 +293,8 @@ Ideas that go past the printed exercises:
   - A `skills/` directory of SKILL.md packages that carries the steering guidance
 
   As of November 7, 2026, Kiro's Create powers page and its Power Builder use only those three parts. The Power Builder turns steering files into skills instead of the `dev.kiro/` directory Section 5.5 describes. Write the Power by hand or use the Power Builder. Then test it locally: in the Powers panel, use Add Custom Power and import from a folder.
+
+  As of December 7, 2026, you share it by pushing the folder to a public GitHub or GitLab repository. Others install it with **Import power from a repository URL** under Add Custom Power in the Powers panel. For a self-hosted GitLab, add its host to the `kiroAgent.powers.trustedGitLabHosts` setting first (Kiro IDE 1.4.236, November 2026). See [Kiro docs: install Powers](https://kiro.dev/docs/powers/installation/).
 
 ## Where to Look When You Get Stuck
 
