@@ -29,17 +29,22 @@ Start with [`hands-on-lab/README.md`](./hands-on-lab/). The `linkforge/` directo
 | 7.6 | Hands-on lab: LinkForge | `hands-on-lab/` |
 | 7.7 | Challenge lab: the multi-tenant transformation | "Challenge" section at the end of `hands-on-lab/README.md` |
 
-## Current tool behavior (as of November 7, 2026)
+## Current tool behavior (as of December 7, 2026)
 
-The files in this directory match both tools as they work as of November 7, 2026. Where they differ from the book text, follow the files here.
+The files in this directory match both tools as they work as of December 7, 2026. Where they differ from the book text, follow the files here.
 
 - **Cursor context mentions.** Cursor's @-mention list does not include `@Codebase`, `@Docs`, `@Web`, or `@Git`. The agent searches the codebase and the web with its own tools. You @-mention files and folders. Git diffs come in through `@Commit` and `@Branch`. Cursor's documentation does not describe Merkle-tree indexing, Memories, or Notepads.
+- **Name.** The vendor renamed Cursor to Grok Build on November 30, 2026. This chapter keeps the name Cursor, as the book does. The download page (cursor.com/download), the Linux package (`cursor`), the `cursor-agent` CLI, and every file path in this chapter (`.cursor/rules/`, `.cursor/mcp.json`, `.cursor/BUGBOT.md`, `.cursorignore`) keep the Cursor name. The vendor now calls the app the Grok Build desktop app. Its docs moved to [docs.grok.com/build](https://docs.grok.com/build) and call the main interface the Agents Window, the same name the book uses. Old cursor.com/docs links redirect there. The `grok` terminal tool (Grok Build 2.0) is a separate product this chapter does not use. From December 7, 2026, mention `@Build` instead of `@Cursor` in Slack, GitHub, Linear, Jira, and other integrations. [Cursor is now Grok Build](https://grok.com/news/cursor-is-now-grok-build)
 - **Inline Edit.** Cursor has no separate Inline Edit prompt. Cmd+K (Ctrl+K) does what Cmd+L does. It opens the agent with the selected lines referenced in the prompt. Where a step uses Inline Edit, do this:
   1. Select the code.
   2. Press Cmd+K.
   3. Type the instruction.
   4. Review the agent's diff before you keep it.
+
+  The terminal has no Cmd+K prompt bar either (Cursor 3.28). To get a shell command, select the terminal text, press Cmd+K, and ask the agent for the command.
 - **Copilot Edit mode.** VS Code deprecated Edit mode in version 1.110. VS Code 1.126 and later offer it only when an administrator has disabled Agent mode by policy. The exercises here use Agent mode instead. They review each proposed edit before keeping it.
+- **VS Code harness.** VS Code 1.146 (November 2026) deprecated the Local harness. VS Code removes it in February 2027. New sessions use the Copilot harness. To check, start a new session and pick **Copilot** under **Session Target**. The Copilot harness does not load `*.prompt.md` prompt files, chat participants such as `@github`, or tool sets. It reads MCP servers from `.mcp.json`, not `.vscode/mcp.json`. To move older customizations, run **Chat: Open Customizations** and select **Migrations**. [Move from Local to Copilot](https://code.visualstudio.com/docs/agents/run/move-to-copilot)
+- **Copilot code review billing.** On Copilot Business and Enterprise, if no one has picked who pays for code review, reviews by licensed members bill to the organization from December 30, 2026. To keep member billing, select **Member** in the organization or enterprise Copilot policy settings before then. [Code review billing default](https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization)
 - **GitHub Spark.** GitHub has retired Spark on github.com (August 2026) and GitHub Models (July 2026). See [`tutorials/github-spark.md`](./tutorials/github-spark.md) for the status and the Section 7.3 steps you can still run.
 - **Names.** GitHub calls the book's "Copilot Async Agent" the **Copilot cloud agent**. The agent dashboard the book calls mission control is the agents page at github.com/copilot/agents.
 
@@ -49,11 +54,11 @@ Chapter 7 teaches agentic development with Cursor and GitHub Copilot. The capabi
 
 ### Cursor
 
-- **Rollouts.** A Cursor bot writes a monitoring plan when a pull request opens. After the change deploys, it checks logs, metrics, and traces in each environment. It reports the change as healthy, regressed, or inconclusive. On a regression it names the suspect change. It can open a revert pull request or hand off to a cloud agent. It does not merge or roll back on its own. Introduced in September 2026. [Cursor Rollouts](https://cursor.com/docs/rollouts)
+- **Rollouts.** A Cursor bot writes a monitoring plan when a pull request opens. After the change deploys, it checks logs, metrics, and traces in each environment. It reports the change as healthy, regressed, or inconclusive. On a regression it names the suspect change. It can open a revert pull request or hand off to a cloud agent. It does not merge or roll back on its own. Introduced in September 2026. [Cursor Rollouts](https://docs.grok.com/build/agents-window/rollouts)
 - **Security Review.** A review bot reads each non-draft pull request in the context of the codebase. It posts one comment that lists exploitable bugs. Each bug has a severity, an attack path, and a proposed fix. The bot also enforces security rules your team writes. Style and quality review stay with Bugbot (Recipe 6 in [`tutorials/cursor-cookbook-recipes.md`](./tutorials/cursor-cookbook-recipes.md)). Introduced in September 2026. [Rollouts and Security Review](https://cursor.com/changelog/rollouts-and-security-reviewer)
-- **Projects.** A coordinator agent takes on a long-running feature, migration, or full app. It plans and delegates to cloud and local agents. It does not write code itself. It keeps a shared set of context files in sync across the machines its agents use. It can act on Slack channels, schedules, or your pull requests without a prompt. Introduced in September 2026. [Projects](https://cursor.com/docs/agent/projects)
-- **Self-hosted workers for cloud agents.** Cloud agent tool execution can run inside your own network. It can run on a single machine (My Machines) or on named, autoscaling worker pools shared by a team (Team pools). Start them from the CLI with `agent worker start` or `agent worker controller`. Cloud agents can also run in third-party sandboxes such as AWS Lambda, Cloudflare, Modal, Vercel, and E2B. Introduced in September 2026. [Team pools](https://cursor.com/docs/cloud-agent/self-hosted/pool)
-- **Live apps from cloud agents.** Ask a cloud agent to build an app. Cursor scaffolds it, adds Postgres if needed, and sets up sign-in through Cursor SSO. Once its security checks pass (for example, for secrets in app files), Cursor hosts it at a domain you pick. Team admins can see every app, add custom security review rules, approve blocked publishes, and unpublish any app. Introduced in November 2026. [Apps](https://cursor.com/docs/cloud-agent/apps)
+- **Projects.** A coordinator agent takes on a long-running feature, migration, or full app. It plans and delegates to cloud and local agents. It does not write code itself. It keeps a shared set of context files in sync across the machines its agents use. It can act on Slack channels, schedules, or your pull requests without a prompt. Introduced in September 2026. [Projects](https://docs.grok.com/build/agents-window/agent/projects)
+- **Self-hosted workers for cloud agents.** Cloud agent tool execution can run inside your own network. It can run on a single machine (My Machines) or on named, autoscaling worker pools shared by a team (Team pools). Start them from the CLI with `agent worker start` or `agent worker controller`. Cloud agents can also run in third-party sandboxes such as AWS Lambda, Cloudflare, Modal, Vercel, and E2B. Introduced in September 2026. [Team pools](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool)
+- **Live apps from cloud agents.** Ask a cloud agent to build an app. Cursor scaffolds it, adds Postgres if needed, and sets up sign-in through Cursor SSO. Once its security checks pass (for example, for secrets in app files), Cursor hosts it at a domain you pick. Team admins can see every app, add custom security review rules, approve blocked publishes, and unpublish any app. Introduced in November 2026. [Apps](https://docs.grok.com/build/agents-window/cloud-agent/apps)
 
 ### GitHub Copilot
 
@@ -169,7 +174,7 @@ The stack is FastAPI, PostgreSQL, Redis, Docker, and GitHub Actions. The Section
 | Open the Agents Window | Command Palette, "Open Agents Window" | Command Palette, "Open Agents Window" |
 | Tab Autocomplete | Tab | Tab |
 
-> Cursor's shortcuts and panel layout change between releases. Check [cursor.com/docs](https://cursor.com/docs) for the current layout.
+> Cursor's shortcuts and panel layout change between releases. Check [docs.grok.com/build](https://docs.grok.com/build) for the current layout.
 
 ### Copilot Modes (VS Code)
 | Mode | Trigger | Autonomy Level |
@@ -183,7 +188,7 @@ Edit mode, the book's middle step between Ask and Agent, is not available in cur
 
 ## Prerequisites
 
-- Cursor IDE installed (a standalone editor built on VS Code)
+- Cursor IDE installed (a standalone editor built on VS Code). Keep it updated: Cursor refuses agent requests from versions below its minimum allowed version with an "Update Required" error. From December 14, 2026 that minimum is 3.18. [Minimum version policy](https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version)
 - A GitHub Copilot plan that includes the cloud agent for Phase 4. Any plan except Copilot Free works. As of November 7, 2026, GitHub's Copilot in the cloud policy controls the cloud agent. It is on by default for Business and Enterprise seats. An administrator can turn it off. Usage is billed in GitHub AI Credits.
 - Python 3.11+, and Node.js for the `npx`-launched MCP servers in `code-examples/`
 - Docker and Docker Compose

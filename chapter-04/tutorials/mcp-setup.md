@@ -4,7 +4,7 @@
 **Difficulty**: Beginner
 **Prerequisites**: Basic familiarity with JSON, terminal/command line
 
-> **Note (as of November 7, 2026).** The filesystem server requires a current Node.js 24 or later. On older Node, npm first prints an `npm warn EBADENGINE` Unsupported engine block. If you see it, upgrade Node.
+> **Note (as of December 7, 2026).** The filesystem server requires Node.js 24 or later. On older Node, npm first prints an `npm warn EBADENGINE` Unsupported engine block. If you see it, upgrade Node. Pin an exact server version, for example `@modelcontextprotocol/server-filesystem@2.4.2`, and raise the pin when the [servers release notes](https://github.com/modelcontextprotocol/servers/releases) list a security fix. The pin covers the package, not its dependencies. Versions before 2.4.2 lack fixes that 2.4.2 carries. If you installed an older date-numbered version (2025.x or 2026.x), npm will not offer 2.x as an upgrade. Install it by exact version: `npm install @modelcontextprotocol/server-filesystem@2.4.2`. Before you copy a pin from this repo or from the MCP docs, check the release page for the current version. See [Connect to local MCP servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
 
 > **Server packages change.** The package names below are a point-in-time snapshot. Anthropic's original `@modelcontextprotocol/server-github` reference server was archived in 2025. The archived `@modelcontextprotocol/server-slack` and the `mcp/postgres` reference image are deprecated. Confirm the current entry in the [MCP Registry](https://registry.modelcontextprotocol.io/) and the server's own docs before you wire it in.
 
@@ -58,7 +58,7 @@ Create a file called `mcp_config.json`:
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.2",
         "/path/to/your/project"
       ]
     }
@@ -89,7 +89,7 @@ Use GitHub's official MCP server. The hosted endpoint is the simplest form:
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.2",
         "/path/to/your/project"
       ]
     },
@@ -142,7 +142,7 @@ Use MCP Toolbox for Databases (Google's open-source server, actively maintained)
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.2",
         "/path/to/your/project"
       ]
     },
@@ -195,7 +195,7 @@ Use the `@zencoderai/slack-mcp-server` package. The server refuses to start unle
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.2",
         "/path/to/your/project"
       ]
     },
@@ -253,10 +253,10 @@ npx --version
 docker info
 
 # Test a stdio server manually (Ctrl+C to stop)
-npx -y @modelcontextprotocol/server-filesystem /tmp
+npx -y @modelcontextprotocol/server-filesystem@2.4.2 /tmp
 ```
 
-On Windows, point the test at a folder that exists. For example: `npx -y @modelcontextprotocol/server-filesystem C:\Users\you\Desktop`.
+On Windows, point the test at a folder that exists. For example: `npx -y @modelcontextprotocol/server-filesystem@2.4.2 C:\Users\you\Desktop`.
 
 A working server prints `Secure MCP Filesystem Server running on stdio`. Then it waits for a client. An error here is the same error your agent tool would hit. If npm prints `npm warn EBADENGINE`, see the Node.js note at the top of this file.
 

@@ -9,7 +9,7 @@ Practice Cursor's core features:
 - the Agents Window
 - background validation
 
-> Naming note: "Composer" is the name of Cursor's in-house model that powers agent runs. The multi-agent surface is the Agents Window. Shortcuts and panel layouts change between releases. See [cursor.com/docs](https://cursor.com/docs).
+> Naming note: "Composer" is the name of Cursor's in-house model that powers agent runs. The multi-agent surface is the Agents Window. Shortcuts and panel layouts change between releases. See [docs.grok.com/build](https://docs.grok.com/build).
 
 ## Prerequisites
 

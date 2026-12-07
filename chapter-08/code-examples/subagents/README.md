@@ -29,7 +29,7 @@ Why and when to use sub-agents, how they run, how deep they nest, and what a spa
 
 ## Built-in Sub-Agents
 
-Table 8.7 lists the three built-in agents: Explore, Plan, and General-purpose. Explore runs on the main conversation's model. Explore and Plan stay read-only.
+Table 8.7 lists the three built-in agents: Explore, Plan, and General-purpose. Explore runs on the main conversation's model. One exception: when the main conversation runs Fable with a Claude subscription, an Anthropic Console account, or an LLM gateway set through `ANTHROPIC_BASE_URL`, Explore runs on the `opus` model. Explore and Plan stay read-only.
 
 ## Creating Custom Sub-Agents
 
@@ -64,7 +64,7 @@ System prompt and instructions for the agent.
 | `name` | Yes | Unique identifier for the agent |
 | `description` | Yes | When/why to use this agent |
 | `tools` | No | Comma-separated list (or YAML list) of allowed tools. Omit it to inherit every tool |
-| `model` | No | `sonnet`, `opus`, `haiku`, a full model ID, or `inherit` |
+| `model` | No | `sonnet`, `opus`, `haiku`, `fable`, a full model ID, or `inherit` |
 
 The documentation lists more optional fields, such as `permissionMode`, `skills`, `mcpServers`, and `hooks`. See the sub-agents page at [code.claude.com/docs](https://code.claude.com/docs).
 

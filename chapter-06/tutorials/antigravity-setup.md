@@ -10,7 +10,7 @@ For the latest install steps, see Google's own guide at [antigravity.google/docs
 >
 > - The IDE calls the book's Secure Mode **Strict mode**.
 > - On 2.0 builds, the Agent Manager is a standalone app and is the primary entry point. Your build may still show an in-IDE Agent Manager view. Every manager step in the lab works the same in the standalone app.
-> - The only Gemini model on Antigravity's Free and Google AI Plus plans is a Flash-class one. On those plans, use it with the High thinking level where the model table below says Pro-class. [antigravity.google/docs/models](https://antigravity.google/docs/models) lists the models each plan includes.
+> - As of December 7, 2026, Antigravity's Gemini 4 models carry no Flash or Pro names. A fast everyday-coding model (Gemini 4 Hydrogen) fills the Flash-class rows of the table below. On paid plans, a top reasoning model (Gemini 4 Neon or Carbon) or the Orchestrator fills the Pro-class rows. On the Free and Google AI Plus plans the fast model is the only Gemini model, so use it with the High thinking level where the table says Pro-class. Gemini 3.8 Flash left the Free, Plus, Pro and Ultra plans and Gemini 4 Argon left Pro and Ultra on November 30, 2026. Both remain on Enterprise, where the Flash- and Pro-named Gemini 3 models also remain. [antigravity.google/docs/models](https://antigravity.google/docs/models) lists the models each plan includes.
 
 ## Before You Start
 

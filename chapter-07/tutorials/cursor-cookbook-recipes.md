@@ -4,10 +4,10 @@
 
 What each recipe solves, when to use it, and why it works: Chapter 7, Section 7.2. This file lists what to set up, what to prompt, and how to check the result.
 
-> **Current tool behavior (as of November 7, 2026).** These differ from the printed book:
+> **Current tool behavior (as of December 7, 2026).** These differ from the printed book:
 >
 > - Current Cursor has no `@Web` or `@Codebase` symbol. Ask the agent directly. It searches the web and the codebase on its own.
-> - Recipe 6 needs Bugbot. Bugbot is not part of Cursor's Free or Plus plans, or the legacy Hobby and Start plans. See [cursor.com/docs/models-and-pricing](https://cursor.com/docs/models-and-pricing) for what your plan includes.
+> - Recipe 6 needs Bugbot. Bugbot is not part of Cursor's Free or Plus plans, or the legacy Hobby and Start plans. See [docs.grok.com/build/agents-window/models-and-pricing](https://docs.grok.com/build/agents-window/models-and-pricing) for what your plan includes.
 
 Recipes 1 to 5 need no special Cursor plan.
 

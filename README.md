@@ -122,8 +122,8 @@ No chapter discusses it. It is an extra worked example to read alongside Chapter
 
 Tools in this space change faster than a printed page. Eight chapters of the book point you here for the current, tested versions of prompts and configuration. Keep these conventions in mind:
 
-- **Tools are described as of November 7, 2026.** The labs, tutorials, and configuration files reflect each tool's documentation and releases on that date.
-- **A note dated "As of November 7, 2026"** marks a place where a tool works differently from the printed book. The note says what to do today. Where a lab README and the book text disagree, the lab README is the tested version. Follow it.
+- **Tools are described as of November 7, 2026, with fixes as of December 7, 2026.** The labs, tutorials, and configuration files reflect each tool's documentation and releases on the first date. Release v1.0.1 re-checked them on the second.
+- **A note dated "As of November 7, 2026" or "As of December 7, 2026"** marks a place where a tool works differently from the printed book. The note says what to do today. The later date means the note changed in v1.0.1. Where a lab README and the book text disagree, the lab README is the tested version. Follow it.
 - **"Go further" sections** are in the Chapter 4, 5, 6, 7, 8, 11, and 12 READMEs. They list tool capabilities to explore after you read the chapter. Each item says when it was introduced and links to the vendor page for current plans and availability.
 - **[chapter-16/UPDATES.md](chapter-16/UPDATES.md)** lists key industry advancements in the tools and practices the book covers. Chapter 16, Section 16.7 promises this log.
 - **[chapter-16/future-roles-and-skills.md](chapter-16/future-roles-and-skills.md)** is the roles-and-skills supplement. Section 16.4 promises it.
@@ -215,7 +215,7 @@ Chapter 12's lab needs nothing but Python.
 
 ## Releases
 
-Release v1.0 is the first release of this repository. It accompanies the published book. Its tool notes are current as of November 7, 2026. See [CHANGELOG.md](CHANGELOG.md).
+Release v1.0 is the first release of this repository. It accompanies the published book. Its tool notes are current as of November 7, 2026. Release v1.0.1 fixes the steps, settings, and pins that changed by December 7, 2026. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Reporting issues
 

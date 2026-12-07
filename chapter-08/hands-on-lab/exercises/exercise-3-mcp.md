@@ -128,7 +128,7 @@ File operations:
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.2",
         "/path/to/allowed/directory"
       ]
     }
@@ -297,7 +297,7 @@ Configure multiple MCP servers together.
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.2",
         "./data"
       ]
     }
@@ -342,11 +342,13 @@ mkdir -p mcp-supportflow/src
 cd mcp-supportflow
 npm init -y
 npm pkg set type=module
-npm install @modelcontextprotocol/sdk zod
+npm install @modelcontextprotocol/sdk@1 zod
 npm install -D typescript @types/node
 ```
 
 `type=module` lets the server use ES module imports and top-level `await`.
+
+As of December 7, 2026, the `@1` pins the install to the v1 line of the MCP TypeScript SDK (`@modelcontextprotocol/sdk`, 1.32.2 on npm). v1 implements the MCP specification up to 2025-11-25, and its maintainers keep it on bug fixes and security updates until at least January 27, 2027. The pin keeps the two imports below working if the package's `latest` tag ever moves to v2. See the note at the end of Part 4 for the v2 packages.
 
 **Step 2**: Create `tsconfig.json` in `mcp-supportflow/`:
 
@@ -478,6 +480,8 @@ This server was built with Node.js 24, TypeScript 5.9 and 7.0, and `@modelcontex
 - `analyze_ticket` creates a ticket.
 - `get_escalation_status` reads it back.
 - An unknown ticket ID comes back as an error.
+
+As of December 7, 2026, this server uses the v1 line of the TypeScript SDK (`@modelcontextprotocol/sdk`, 1.32.2 on npm). The `@1` in the Step 1 install command keeps the exercise's `npm install` on that line. The SDK's maintainers keep v1 on bug fixes and security updates until at least January 27, 2027, six months after v2 shipped on July 27, 2026. v1 implements the MCP specification up to 2025-11-25 and will not get the 2026-07-28 specification. The exercise works as written until then and keeps working afterward as long as the package stays on npm. If you build a new server rather than following the exercise, start from the v2 packages, `@modelcontextprotocol/server` and `@modelcontextprotocol/client`, which implement the 2026-07-28 specification. See [typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk).
 
 ## Part 5: Security Considerations
 

@@ -2,7 +2,8 @@
 Resource budget enforcement for agent tool calls.
 
 This module implements hard runtime limits that prevent unbounded
-resource consumption (OWASP LLM10). The budget is enforced by the
+resource consumption (OWASP Top 10 for LLM Applications: Unbounded
+Consumption, LLM10:2025 and LLM06:2026). The budget is enforced by the
 runtime, not by the agent. An agent cannot override its own budget.
 
 Reference: Chapter 12, Section 12.3.

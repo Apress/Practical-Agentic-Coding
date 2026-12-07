@@ -14,12 +14,12 @@ The four phases take about 2.5 hours. When every item in the completion checklis
 
 > **As of November 7, 2026.** The prompts below match the book's Section 6.6 word for word (without the `>` prompt marker the book prints for `agy`). Where current tools differ from the book, follow this file:
 >
-> - Genkit's `init:ai-tools` (Step 2.1) configures your AI coding tool. It does not install the Gemini plugin.
-> - The project needs Node.js 20.6 or newer (22 or 24 LTS recommended).
+> - Genkit's `init:ai-tools` (Step 2.1) configures your AI coding tool. It does not install the Gemini plugin. As of December 7, 2026, Genkit CLI 1.46.0 and later deprecate the command. See Step 2.1.
+> - The project needs Node.js 20.6 or newer (22 or 24 LTS recommended). Genkit CLI 1.46.0 and later (November 30, 2026) need Node.js 20.19 or newer.
 > - The reference app uses Next.js 15.5 (see the note under Step 1.4).
 > - Antigravity loads a file in `.agents/rules/` only if it has a valid `trigger` in its frontmatter (see Step 1.2).
 > - The Genkit MCP server needs a separate `agy mcp add` step (see Step 2.1).
-> - On the Free and Google AI Plus plans, use the Flash-class model with the High thinking level (see Step 4.1).
+> - On the Free and Google AI Plus plans, use the fast everyday-coding model (Gemini 4 Hydrogen as of December 7, 2026) with the High thinking level (see Step 4.1).
 
 ## Learning Outcomes
 
@@ -145,7 +145,7 @@ npx genkit init:ai-tools
 
 In Genkit CLI 1.44, `init:ai-tools` configures the AI coding assistants you select. It registers the Genkit MCP server and installs context files that describe Genkit's structure and features to the assistant. It writes the MCP server entry to the project's `.gemini/settings.json`. agy does not read that file. As of agy 1.4.2, its `/mcp` panel lists servers from `~/.gemini/config/mcp_config.json` and `.agents/mcp_config.json` only. That is why step 2 is needed.
 
-> **Note:** As of November 7, 2026 (Genkit CLI 1.44.1), the picker says "Gemini CLI", the name of agy's predecessor. If a later Genkit release renames the entry (say, to "Antigravity"), pick the renamed one.
+> **Note:** As of December 7, 2026, `npx genkit init:ai-tools` prints a deprecation notice and does nothing else in Genkit CLI 1.46.0 and later (November 30, 2026). The picker is gone, and the command is hidden from `genkit --help`. MoneyMind's lockfile keeps Genkit CLI 1.44.1, so after `npm install` the book's command still runs here and the picker says "Gemini CLI", the name of agy's predecessor. Pick it. In a fresh project, or after upgrading the CLI, skip the picker. Install the Genkit Agent Skill with `npx skills add genkit-ai/skills --skill developing-genkit-js -a antigravity-cli`. The `-a antigravity-cli` flag puts it in `.agents/skills/developing-genkit-js/`, the folder agy reads. Then run step 2 to register the MCP server with agy. Genkit CLI 1.46.0 also needs Node.js 20.19 or newer. [Genkit CLI 1.46.0](https://github.com/genkit-ai/genkit/releases/tag/genkit-cli%401.46.0), [Develop with AI](https://genkit.dev/docs/js/develop-with-ai/)
 >
 > This step does not install the Google Generative AI plugin. The Gemini models come from the `@genkit-ai/google-genai` package. MoneyMind's `package.json` already lists it. In a fresh project, add it with `npm install genkit @genkit-ai/google-genai`.
 >
@@ -305,7 +305,7 @@ Write ONLY the markdown to the file without any additional details.
 
 Use the **Agent Manager** view in **Plan Mode**. Select a Pro-class (thinking-tier) model. This task is architectural.
 
-> **On the Free and Google AI Plus plans.** As of November 7, 2026, the only Gemini model Antigravity offers on these plans is a Flash-class one. Select it with the High thinking level for this step and Step 4.2. [antigravity.google/docs/models](https://antigravity.google/docs/models) lists the models each plan includes.
+> **On the Free and Google AI Plus plans.** As of December 7, 2026, the only Gemini model Antigravity offers on these plans is Gemini 4 Hydrogen, a fast everyday-coding model (Gemini 3.8 Flash left these plans on November 30, 2026). Select it with the High thinking level for this step and Step 4.2. [antigravity.google/docs/models](https://antigravity.google/docs/models) lists the models each plan includes.
 
 **Prompt:**
 

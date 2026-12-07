@@ -59,7 +59,7 @@ class BaseAgent(ABC):
         self.client = AsyncAnthropic(api_key=api_key)
 
         # Agent configuration
-        self.model = config.get(f"{agent_id}_agent_model", "claude-sonnet-4-6")
+        self.model = config.get(f"{agent_id}_agent_model", "claude-sonnet-5-5")
         self.max_tokens = config.get("agent_max_tokens", 4096)
         self.temperature = config.get("agent_temperature", 0.7)
 
@@ -236,24 +236,30 @@ class BaseAgent(ABC):
         Args:
             system_prompt: System prompt defining agent role
             user_message: User message with task/question
-            temperature: Temperature override (optional)
+            temperature: Ignored. Kept so older callers still work.
 
         Returns:
             Claude's response text
         """
         try:
+            # temperature is accepted for older callers and not sent:
+            # Claude Sonnet 5.5 returns a 400 error for a non-default value.
+            # Claude Sonnet 5.5 thinks by default; between_tools turns up-front
+            # thinking off. Other models return a 400 error for it.
+            extra = {}
+            if self.model.startswith("claude-sonnet-5-5"):
+                extra["thinking"] = {"type": "between_tools"}
             response = await self.client.messages.create(
                 model=self.model,
                 max_tokens=self.max_tokens,
-                temperature=temperature or self.temperature,
                 system=system_prompt,
-                messages=[
-                    {"role": "user", "content": user_message}
-                ]
+                messages=[{"role": "user", "content": user_message}],
+                **extra,
             )
 
-            if response.content and len(response.content) > 0:
-                return response.content[0].text
+            for block in response.content:
+                if block.type == "text":
+                    return block.text
 
             return ""
 

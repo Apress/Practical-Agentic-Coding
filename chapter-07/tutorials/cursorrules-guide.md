@@ -1,6 +1,6 @@
 # Cursor Project Rules: Quick Reference
 
-Where Cursor rules live, the `.mdc` file format, and how to check that a rule applies. For the latest details, see Cursor's own docs at [cursor.com/docs](https://cursor.com/docs).
+Where Cursor rules live, the `.mdc` file format, and how to check that a rule applies. For the latest details, see Cursor's own docs at [docs.grok.com/build](https://docs.grok.com/build).
 
 How rules work as governance, when to use each rule type, and why: Chapter 7, Section 7.2.
 
@@ -14,7 +14,7 @@ For high-level guidance only, use an **`AGENTS.md`** file in the project root. I
 
 Follow Cursor's own steps:
 
-1. Open the command palette (Cmd+Shift+P on Mac, Ctrl+Shift+P on Windows and Linux) and run **New Cursor Rule**.
+1. Open the command palette (Cmd+Shift+P on Mac, Ctrl+Shift+P on Windows and Linux), run **Open Rules**, and click **New** next to your project. Or type `/create-rule` in the agent chat and describe the rule.
 2. Copy the content of `.cursorrules` into the new rule file.
 3. Set the rule type to **Always Apply**. This matches how the old file behaved.
 4. Delete `.cursorrules` from the project root. Otherwise the old and new copies both load.

@@ -4,6 +4,8 @@ This directory holds the Model Context Protocol (MCP) configuration examples fro
 
 > **Note (as of November 7, 2026).** In 2025 Anthropic archived its first-party GitHub, Slack, and PostgreSQL reference servers. npm marks those packages deprecated. The server entries in this README point at the successors the book uses. None of them is deprecated as of November 7, 2026. Package names here are a snapshot. Confirm each one against the MCP registry and the server's own docs before you wire it in.
 
+> **Note (as of December 7, 2026).** `basic_config.json` (Listing 4-1) pins the filesystem server to `@modelcontextprotocol/server-filesystem@2.4.2`. The printed listing is unpinned. The pin is a security fix. Version 2.4.2 carries fixes that earlier versions lack, and `npx -y` without a pin runs whatever `latest` resolves to. Check the [servers release notes](https://github.com/modelcontextprotocol/servers/releases) for the current version before you copy the pin. The pin covers the package, not its dependencies.
+
 When to use MCP and why: Chapter 4, Section 4.2.
 
 ## Files in This Directory
@@ -100,7 +102,7 @@ Sandboxed access to specific directories.
   "command": "npx",
   "args": [
     "-y",
-    "@modelcontextprotocol/server-filesystem",
+    "@modelcontextprotocol/server-filesystem@2.4.2",
     "/path/to/allowed/directory"
   ]
 }

@@ -22,7 +22,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.2",
         "/var/app/current_project",
         "/var/app/shared_libraries"
       ]

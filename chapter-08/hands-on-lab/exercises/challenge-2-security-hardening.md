@@ -17,7 +17,7 @@ That is fine for a lab but not for production. In this challenge you fix each of
 
 - A `.claude/rules/security.md` rule file. Claude checks every generated change against the OWASP Top 10.
 - A PreToolUse secret-scanning hook. It stops a key from reaching a commit.
-- `/sandbox` (Section 8.3). It keeps hardening experiments inside the project.
+- `/sandbox` (Section 8.3). It keeps hardening experiments inside the project. Pick auto-allow on its Mode tab if you want sandboxed commands to run without prompts.
 
 ---
 

@@ -26,7 +26,7 @@ Why the two tools differ and when to pick each: Chapter 7, Section 7.4. The hybr
 
 #### Using Cursor
 
-1. Open the agent chat with Cmd+I. Shortcuts change between releases. See cursor.com/docs.
+1. Open the agent chat with Cmd+I. Shortcuts change between releases. See docs.grok.com/build.
 2. Enter this prompt:
 ```text
 Create a new GET /api/v1/users/:id/orders endpoint that:

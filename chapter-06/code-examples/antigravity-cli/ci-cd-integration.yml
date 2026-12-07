@@ -26,21 +26,28 @@
 #                   timeout cuts short prints an AGY_ERROR line and exits
 #                   with code 3, which fails the step.
 #   --sandbox       contains what an auto-approved agent can touch
-#                   As of November 7, 2026 (agy 1.4.4 and later), --sandbox
+#                   As of December 7, 2026 (agy 1.4.4 and later), --sandbox
 #                   does nothing where the terminal sandbox is unavailable,
 #                   such as Linux hosts that block unprivileged user
-#                   namespaces. Ubuntu 24.04, which ubuntu-latest runs,
-#                   restricts them by default, so expect the skip flag to
-#                   approve every tool call there with no sandbox, except
-#                   commands on agy's system command denylist, which agy
-#                   1.5.2 and later block. These
-#                   jobs only need git: the safer setup is
+#                   namespaces. GitHub-hosted Ubuntu runners restrict them
+#                   by default, and the image behind ubuntu-latest changes
+#                   over time (see github.com/actions/runner-images). Expect
+#                   the skip flag to approve every tool call there with no
+#                   sandbox, except commands on agy's system command
+#                   denylist, which agy 1.5.2 and later block. These jobs
+#                   only need git. The safer setup is
 #                   "permissions": {"allow": ["command(git)"]} in the
 #                   settings.json written below, without the skip flag.
 #
 # Note: a tool call that cannot get an approval is soft-denied, and the
 # run still exits zero with only a notice on stderr, so a review that
 # silently skipped checks can look like a passing one.
+#
+# agentMode "" pins the default mode. As of December 7, 2026 (agy 1.5.7
+# and later), an unset mode means auto wherever Auto mode is available,
+# and the headless docs recommend pinning the mode in CI. If the runner
+# has no terminal sandbox, agy falls back to the default mode and prints
+# the reason on stderr (agy 1.5.19 and later).
 #
 # Authentication in CI uses a GEMINI_API_KEY environment variable paired
 # with "modelProvider": "gemini" in ~/.gemini/antigravity-cli/settings.json.
@@ -90,7 +97,7 @@ jobs:
           echo "$HOME/.local/bin" >> $GITHUB_PATH
           # Headless auth: GEMINI_API_KEY only takes effect with this setting.
           mkdir -p ~/.gemini/antigravity-cli
-          echo '{"modelProvider": "gemini"}' > ~/.gemini/antigravity-cli/settings.json
+          echo '{"modelProvider": "gemini", "agentMode": ""}' > ~/.gemini/antigravity-cli/settings.json
 
       - name: AI Code Review
         id: review
@@ -151,7 +158,7 @@ jobs:
           echo "$HOME/.local/bin" >> $GITHUB_PATH
           # Headless auth: GEMINI_API_KEY only takes effect with this setting.
           mkdir -p ~/.gemini/antigravity-cli
-          echo '{"modelProvider": "gemini"}' > ~/.gemini/antigravity-cli/settings.json
+          echo '{"modelProvider": "gemini", "agentMode": ""}' > ~/.gemini/antigravity-cli/settings.json
 
       - name: Run Security Audit
         env:
@@ -205,7 +212,7 @@ jobs:
           echo "$HOME/.local/bin" >> $GITHUB_PATH
           # Headless auth: GEMINI_API_KEY only takes effect with this setting.
           mkdir -p ~/.gemini/antigravity-cli
-          echo '{"modelProvider": "gemini"}' > ~/.gemini/antigravity-cli/settings.json
+          echo '{"modelProvider": "gemini", "agentMode": ""}' > ~/.gemini/antigravity-cli/settings.json
 
       - name: Generate Changelog Entry
         env:

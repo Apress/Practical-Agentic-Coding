@@ -210,7 +210,7 @@ This project was built using the **Hybrid Workflow**:
 The governance files for AI configuration are:
 - `AGENTS.md` - General agent instructions (auto-detected by Cursor and Copilot)
 - `.cursor/rules/linkforge.mdc` - Cursor project rule (`alwaysApply: true`, so it governs every prompt)
-- `.github/copilot-instructions.md` - GitHub Copilot context (generate with `/init` in VS Code chat)
+- `.github/copilot-instructions.md` - GitHub Copilot context (generate with `/init` in VS Code chat, or with **Chat: Open Customizations** > **Instructions** > **+** next to **Workspace**)
 
 ## License
 

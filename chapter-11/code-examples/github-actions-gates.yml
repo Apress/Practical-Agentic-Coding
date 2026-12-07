@@ -177,19 +177,19 @@ env:
   # Where every gate writes its decision. Uploaded as an artifact at the end.
   DECISIONS_DIR: gate-decisions
   # Exact tags: a scanner release must not change a gate verdict overnight, so
-  # moving one is a reviewed change. As of November 7, 2026, Trivy 0.76.1 is
-  # the current release (a security rebuild for CVE-2026-111943), and GitHub
-  # lists no advisory against it (releases before
-  # 0.71.1 are affected by GHSA-mcj4-mphf-j9ff, a path traversal through
-  # downloaded artifacts). Before you move it, read Trivy's security advisories
-  # on GitHub: advisory
+  # moving one is a reviewed change. As of December 7, 2026, Trivy 0.77.0 is
+  # the current release (0.76.2 was a security rebuild for CVE-2026-111943).
+  # Releases before 0.71.1 are affected by GHSA-mcj4-mphf-j9ff, a path
+  # traversal through downloaded artifacts. 0.77.0 (December 2026) deprecates
+  # the JSON Digest field in favor of Digests. This workflow reads neither.
+  # Before you move it, read Trivy's security advisories on GitHub: advisory
   # GHSA-69fq-xp46-6x23 describes the March 2026 incident in which attackers
-  # published malicious 0.69.4 to 0.69.6 builds. ci-0.10.47 is the current
-  # infracost 0.10 CI image, a security release for the same CVE (the floating
-  # ci-0.10 tag moves with every patch release, which is what an exact tag
-  # avoids).
-  TRIVY_IMAGE: aquasec/trivy:0.76.1
-  INFRACOST_IMAGE: infracost/infracost:ci-0.10.47
+  # published malicious 0.69.4 to 0.69.6 builds. ci-0.10.54 is the current
+  # infracost 0.10 CI image. 0.10.52 (December 2026) was a security release
+  # (the floating ci-0.10 tag moves with every patch release, which is what an
+  # exact tag avoids).
+  TRIVY_IMAGE: aquasec/trivy:0.77.0
+  INFRACOST_IMAGE: infracost/infracost:ci-0.10.54
 
 jobs:
   # ===========================================================================

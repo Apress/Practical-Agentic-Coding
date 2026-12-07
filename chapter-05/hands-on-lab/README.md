@@ -180,9 +180,11 @@ The folder you copied should already register as a Kiro project. To start from a
 #### Step 2: Enter the vibe prompt
 
 1. Leave model selection on "Auto". Kiro picks a model based on the prompt.
-2. Switch the Autopilot toggle in chat to Supervised. Kiro starts in Autopilot, which applies changes without stopping for per-change review.
+2. Open the permission mode menu in the chat input and choose **Supervised**. As of December 7, 2026, the menu offers Supervised, Accept file changes, and Approve for me. Accept file changes is the mode the book calls Auto-Pilot. Kiro applies file edits without stopping for per-change review. Kiro IDE releases before 1.4.154, and chats where Approve for me is not available, show an Autopilot switch instead. Set it to Supervised.
 
-Autopilot is separate from tool approval. Kiro still asks before it runs most terminal commands. As of November 7, 2026, the approval prompt offers these choices:
+Kiro's [Accept file changes page](https://kiro.dev/docs/ide/chat/autopilot/) replaces the book's footnote 18 link.
+
+The permission mode is separate from tool approval. Kiro still asks before it runs most terminal commands. As of December 7, 2026, the approval prompt offers these choices:
 
 - **Allow**: this run only.
 - **Always allow**: saves a rule. To keep the rule for this session only, choose This session under Apply to.

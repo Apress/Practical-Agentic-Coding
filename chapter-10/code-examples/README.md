@@ -204,9 +204,12 @@ is the showcase finding for the Phase 5 feedback loop. What each scanner reports
 
 - Bandit 1.9 flags it as B105 (`Possible hardcoded password`, line 7) at Low
   severity.
-- ASH 3.7 reports it twice. Its Bandit scanner repeats the Low B105. Its
-  detect-secrets scanner raises a Critical `SECRET-SECRET-KEYWORD` on the same
-  line, and that is what fails the ASH scan.
+- ASH 3.7 and later report it twice. Its Bandit scanner repeats the Low B105.
+  Its detect-secrets scanner raises a Critical `SECRET-SECRET-KEYWORD` on the
+  same line, and that is what fails the ASH scan. As of December 7, 2026, ASH
+  3.8.0 is the newest release. From 3.8.0, a scan also exits 1 when a scanner
+  is MISSING (for example grype before `ash dependencies install`). The
+  security agent reads the findings, so the feedback loop still works.
 - The security agent classifies it as High, per the instruction its definition
   adds.
 

@@ -39,7 +39,7 @@ agy -p "Review the diff of my most recent commit. Be strict."
 agy -p "Read src/lib/*.ts and generate API documentation as markdown" > api-docs.md
 ```
 
-Print mode reads and writes workspace files without asking. Shell commands need approval. When nobody is there to approve them, they are soft-denied. So a one-liner such as the build diagnosis sees the code but not the build output. Grant what a prompt needs with `permissions.allow` rules in `~/.gemini/antigravity-cli/settings.json`. For example:
+The rest of this paragraph describes the default mode. As of December 7, 2026 (agy 1.5.7 and later), `-p` starts in Auto mode where it is available, and Auto runs the build in the terminal sandbox without asking. Set `"agentMode": ""` in `~/.gemini/antigravity-cli/settings.json` to get the behavior described here. Print mode reads and writes workspace files without asking. Shell commands need approval. When nobody is there to approve them, they are soft-denied. So a one-liner such as the build diagnosis sees the code but not the build output. Grant what a prompt needs with `permissions.allow` rules in `~/.gemini/antigravity-cli/settings.json`. For example:
 
 ```json
 {
@@ -60,7 +60,7 @@ Or run the prompt in an interactive `agy` session. There you approve each comman
 | `agy -p "prompt"` | One-shot: print the answer and exit |
 | `agy -c` / `agy --conversation <id>` | Resume the last conversation, or one by ID |
 | `agy --model <name>` | Session model (`agy models` lists options) |
-| `agy --mode <accept-edits\|auto\|plan>` | Startup execution mode; leave the flag off for the default mode (agy 1.4.2 warns on `--mode default`) |
+| `agy --mode <accept-edits\|auto\|plan>` | Startup execution mode; leave the flag off for `auto` where available (agy 1.5.7 and later). Set `"agentMode": ""` for the default mode (agy 1.4.2 warns on `--mode default`) |
 | `agy --add-dir <path>` | Add a directory to the workspace (repeatable) |
 
 ### CI Pattern

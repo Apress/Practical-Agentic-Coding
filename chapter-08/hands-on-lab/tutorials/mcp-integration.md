@@ -169,7 +169,7 @@ For local or GitHub Enterprise use, run the same server as a Docker image: `dock
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.2",
         "/path/to/allowed/directory"
       ]
     }
@@ -222,7 +222,7 @@ Put several servers in one `.mcp.json`:
     },
     "filesystem": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./data"]
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@2.4.2", "./data"]
     }
   }
 }
@@ -284,7 +284,7 @@ A rule cannot allow `SELECT` and deny `DELETE` inside the same `execute_sql` too
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.2",
         "/specific/project/data"
       ]
     }
@@ -311,8 +311,10 @@ The TypeScript SDK's `McpServer` registers each tool with a zod input schema.
 1. Set up the package:
    - `npm init -y`
    - `npm pkg set type=module`
-   - `npm install @modelcontextprotocol/sdk zod`
+   - `npm install @modelcontextprotocol/sdk@1 zod`
    - `npm install -D typescript @types/node`
+
+   The `@1` pins the v1 SDK, which the exercise uses. For its support window and the v2 packages, see the note at the end of Part 4 in [`exercises/exercise-3-mcp.md`](../exercises/exercise-3-mcp.md#part-4-creating-a-custom-mcp-server).
 2. Write the server:
 
 ```typescript

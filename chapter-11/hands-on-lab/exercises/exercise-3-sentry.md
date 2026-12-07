@@ -242,6 +242,13 @@ Use Sentry's scope to add context to events. `new_scope()` is the sentry-sdk
 2.x API. The older `configure_scope()` is deprecated. Capture the event inside
 the `with` block, so the tags apply to it:
 
+> As of December 7, 2026, this lab pins sentry-sdk 2.x (see `requirements.txt`).
+> A bare `pip install sentry-sdk` installs 3.0.2. sentry-sdk 3.0 (November 2026)
+> keeps `new_scope()`. It removes `profiles_sample_rate`, `configure_scope()`,
+> `push_scope()`, and transactions. Read the
+> [2.x to 3.x migration guide](https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/)
+> before you raise the pin.
+
 ```python
 import sentry_sdk
 from sentry_sdk import capture_message
@@ -353,7 +360,6 @@ class SentryMonitor:
             dsn=dsn,
             environment=environment,
             traces_sample_rate=float(os.getenv("SENTRY_TRACES_SAMPLE_RATE", "1.0")),
-            profiles_sample_rate=1.0,
         )
 
     def report_deployment_start(
@@ -898,7 +904,7 @@ Extend your implementation:
 
 **Problem: "sentry_sdk module not found"**
 ```bash
-pip install sentry-sdk
+pip install "sentry-sdk>=2.0.0,<3.0"
 ```
 
 **Problem: Events send but can't query error rate**
@@ -923,7 +929,7 @@ pip install sentry-sdk
 **Solution**: Check DSN is correct, verify network connectivity. If using placeholder DSN, events won't appear (expected behavior).
 
 ### Issue: "Module 'sentry_sdk' not found"
-**Solution**: `pip install sentry-sdk`
+**Solution**: `pip install "sentry-sdk>=2.0.0,<3.0"`
 
 ### Issue: Error rate always 0%
 **Solution**: The lab uses simulated error rates. To see variance, deploy versions with "bad" or "canary" in the name.

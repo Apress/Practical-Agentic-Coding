@@ -250,19 +250,17 @@ Check the harness table in the repository README first. As of November 7,
 opencode, and GitHub Copilot. If your pipeline's harness is not on it, take
 Route 1.
 
-**On Kiro, check the harness name against your release.** As of November 7,
+**On Kiro, check the harness name against your release.** As of December 7,
 2026:
 
-- On 2.11.3, `aidlc config --harness kiro-ide` sets up Kiro IDE and Kiro
-  CLI's v3 engine. `--harness kiro` sets up Kiro CLI (V2).
-- In 2.11.4-preview.20261106.1 and on `main`, the names swap. `kiro` means
-  Kiro IDE and the v3 engine. Kiro CLI (V2) becomes `kiro-v2`.
-- `kiro-ide` works on both. Use it for Kiro IDE and the v3 engine.
-- Start Kiro CLI with the engine named: `kiro-cli --v3` or `kiro-cli --v2`.
-  AI-DLC's own startup lines say the same
+- From 2.11.4, `aidlc config --harness kiro` sets up Kiro IDE and Kiro CLI's
+  v3 engine. Kiro CLI (V2) is `--harness kiro-v2`.
+- On 2.11.3 and earlier, the names are the other way round. `kiro-ide` means
+  Kiro IDE and the v3 engine. `kiro` means Kiro CLI (V2).
+- `kiro-ide` works on every release. Use it in scripts that must run on both.
+- Start Kiro CLI with the engine named: `kiro-cli --v3` or `kiro-cli --v2`
   ([repository README](https://github.com/awslabs/aidlc-workflows/blob/main/README.md),
-  [2.11.3 release notes](https://github.com/awslabs/aidlc-workflows/releases/tag/v2.11.3),
-  [2.11.4-preview.20261106.1 release notes](https://github.com/awslabs/aidlc-workflows/releases/tag/v2.11.4-preview.20261106.1)).
+  [2.11.4 release notes](https://github.com/awslabs/aidlc-workflows/releases/tag/v2.11.4)).
 
 Both routes share the success criteria in the
 [challenge lab README](../challenge-lab/README.md). Both follow the same

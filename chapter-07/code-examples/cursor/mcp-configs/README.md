@@ -10,6 +10,8 @@ Model Context Protocol (MCP) lets Cursor connect to external systems as if they 
 4. Restart Cursor.
 5. Check each server's toggle under **Customize > MCPs**. Connection errors appear in the Output panel (Cmd+Shift+U / Ctrl+Shift+U) under **MCP Logs**.
 
+> **Note (as of December 7, 2026).** `mcp.json` pins the filesystem server to `@modelcontextprotocol/server-filesystem@2.4.2`. Earlier versions carry a published security advisory, and `npx -y` without a pin runs whatever `latest` resolves to. Check the [servers release notes](https://github.com/modelcontextprotocol/servers/releases) for the current version before you copy the pin.
+
 ## Available Servers
 
 ### Linear (Project Management)

@@ -132,7 +132,7 @@ Configure filesystem access:
   "command": "npx",
   "args": [
     "-y",
-    "@modelcontextprotocol/server-filesystem",
+    "@modelcontextprotocol/server-filesystem@2.4.2",
     "/app/src",
     "/app/tests",
     "/app/docs"
@@ -299,7 +299,7 @@ Add a Prometheus monitoring server for metrics collection.
       "command": "npx",
       "args": [
         "-y",
-        "@modelcontextprotocol/server-filesystem",
+        "@modelcontextprotocol/server-filesystem@2.4.2",
         "/app/src",
         "/app/tests",
         "/app/docs"

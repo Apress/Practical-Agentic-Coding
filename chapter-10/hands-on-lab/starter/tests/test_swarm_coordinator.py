@@ -161,9 +161,9 @@ def test_config():
         "redis_port": 6379,
         "redis_db": 0,
         "agent_timeout_seconds": 30,
-        "dev_agent_model": "claude-sonnet-4-6",
-        "qa_agent_model": "claude-sonnet-4-6",
-        "scrum_agent_model": "claude-sonnet-4-6",
+        "dev_agent_model": "claude-sonnet-5-5",
+        "qa_agent_model": "claude-sonnet-5-5",
+        "scrum_agent_model": "claude-sonnet-5-5",
     }
 
 

@@ -98,7 +98,9 @@ that uses the types exported from ../shared-lib."
 # Large Scaffolds: Plan Before You Build
 # -----------------------------------------------------------------------------
 
-# Review the plan first, then re-run in default mode to execute it
+# Review the plan first, then re-run without --mode to execute it.
+# As of December 7, 2026 (agy 1.5.7 and later) that means auto where
+# available. Set "agentMode": "" in settings.json for the default mode.
 agy --mode plan -p "Plan the scaffold for a Next.js 15 project named
 'MoneyMind' with App Router and Tailwind. Include a components and lib
 folder. Do NOT include a pages directory."

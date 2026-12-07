@@ -20,7 +20,7 @@ The same folder works in both tools. Only the path differs:
 ```
 
 - **Cursor** reads `.cursor/skills/` and `.agents/skills/`. It also reads Claude and Codex skill folders for cross-tool compatibility.
-- **Copilot** reads `.github/skills/`, `.claude/skills/`, and `.agents/skills/`. This holds in VS Code, in its CLI, and as the cloud agent.
+- **Copilot** reads `.github/skills/`, `.claude/skills/`, and `.agents/skills/` in its CLI and as the cloud agent. In VS Code, the Copilot harness documents `.github/skills/` (and `.agents/skills/`). Only the deprecated Local harness also reads `.claude/skills/`. Use `.github/skills/` for anything that must work in VS Code after February 2027. [Skill locations](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)
 
 These paths change between releases. Confirm them against each tool's docs.
 

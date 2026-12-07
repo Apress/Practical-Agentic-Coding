@@ -127,8 +127,8 @@ alwaysApply: false
 ### Task 3.1: Generate Instructions with /init
 
 1. Open the project in VS Code.
-2. Open Copilot chat and type `/init`. Copilot analyzes the codebase and generates or updates the workspace instructions.
-3. Check which file it wrote. (The Copilot CLI's `/init` always writes `.github/copilot-instructions.md`.)
+2. Open Copilot chat and type `/init`. If it is not offered, run **Chat: Open Customizations**, open **Instructions**, select **+** next to **Workspace**, and choose the project instructions file offered for the Copilot harness (VS Code documents `.github/copilot-instructions.md` or `AGENTS.md` for it). If `.github/copilot-instructions.md` is not offered, create that file directly at the repository root. Then ask the agent to fill it in from the project.
+3. Check which file it wrote. (The Copilot CLI's `/init` or `copilot init` writes or updates `.github/copilot-instructions.md`.)
 4. Review and refine the file.
 
 To write it by hand instead, create `.github/copilot-instructions.md`:
@@ -398,7 +398,7 @@ Create a governance package for your project:
 
 1. **`AGENTS.md`**: Universal agent instructions (read by both tools)
 2. **`.cursor/rules/`**: 3 file-specific Project Rules
-3. **`.github/copilot-instructions.md`**: Complete Copilot context (try `/init`)
+3. **`.github/copilot-instructions.md`**: Complete Copilot context (try `/init`, or **Chat: Open Customizations** > **Instructions** > **+** next to **Workspace**)
 4. **`.cursor/BUGBOT.md`**: PR review rules
 5. **Comparison doc**: Pros/cons of each approach
 

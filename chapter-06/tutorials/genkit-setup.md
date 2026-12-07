@@ -9,13 +9,15 @@ What Genkit flows, traces, and evaluation are for, and why they matter: Chapter 
 
 For the latest install steps and APIs, see Genkit's own guide at [genkit.dev/docs/get-started](https://genkit.dev/docs/get-started/).
 
-> **Update to the book (as of November 7, 2026, Genkit CLI 1.44.1): the "Gemini CLI" option in `init:ai-tools`**
+> **Update to the book (as of December 7, 2026): `init:ai-tools` is deprecated in Genkit CLI 1.46.0**
 >
-> - The `npx genkit init:ai-tools` picker says "Gemini CLI", the name of agy's predecessor. Pick it.
-> - That option writes the Genkit MCP server to `.gemini/settings.json`. agy does not read that file. agy loads MCP servers only from `~/.gemini/config/mcp_config.json` and `.agents/mcp_config.json`.
-> - So also run `agy mcp add genkit -- npx genkit mcp --no-update-notification`. Check that `agy mcp list` shows `genkit`.
-> - If a later Genkit release renames the option (say, to "Antigravity"), pick the renamed entry.
+> - Genkit CLI 1.46.0 (November 30, 2026) replaced `npx genkit init:ai-tools` with a deprecation notice. The command prints the notice and does nothing else. The picker is gone, and the command is hidden from `genkit --help`. Genkit CLI 1.46.0 also needs Node.js 20.19 or newer.
+> - MoneyMind's lockfile keeps Genkit CLI 1.44.1. After `npm install` in `moneymind/`, the book's command still runs and the picker says "Gemini CLI", the name of agy's predecessor. Pick it.
+> - In a fresh project, or after upgrading the CLI, skip the picker. Install the Genkit Agent Skill with `npx skills add genkit-ai/skills --skill developing-genkit-js -a antigravity-cli`. The `-a antigravity-cli` flag puts it in `.agents/skills/developing-genkit-js/`, the folder agy reads.
+> - The "Gemini CLI" option writes the Genkit MCP server to `.gemini/settings.json`. agy does not read that file. agy loads MCP servers only from `~/.gemini/config/mcp_config.json` and `.agents/mcp_config.json`.
+> - So on either path, also run `agy mcp add genkit -- npx genkit mcp --no-update-notification`. Check that `agy mcp list` shows `genkit`.
 > - The first time you run a Genkit command, it shows a cookie and analytics notice and waits for Enter.
+> - Sources: [Genkit CLI 1.46.0 release notes](https://github.com/genkit-ai/genkit/releases/tag/genkit-cli%401.46.0), [Develop with AI](https://genkit.dev/docs/js/develop-with-ai/).
 
 ---
 
@@ -23,7 +25,7 @@ For the latest install steps and APIs, see Genkit's own guide at [genkit.dev/doc
 
 ### Prerequisites
 
-- Node.js 22 or newer (20.6 or newer works; `npm run genkit` uses Node's `--env-file` flag, which Node 18 lacks)
+- Node.js 22 or newer (20.6 or newer works; `npm run genkit` uses Node's `--env-file` flag, which Node 18 lacks). Genkit CLI 1.46.0 and later (November 30, 2026) need Node.js 20.19 or newer.
 - npm or pnpm
 - A Gemini API key
 
@@ -458,7 +460,7 @@ npx genkit start --port 4001 -- npx tsx --env-file=.env genkit-server.ts
 
 | Command | Purpose |
 |---------|---------|
-| `npx genkit init:ai-tools` | Wire your AI coding assistant up with Genkit context files |
+| `npx genkit init:ai-tools` | Wire your AI coding assistant up with Genkit context files (deprecated in Genkit CLI 1.46.0, replaced by `npx skills add genkit-ai/skills` and `genkit mcp`) |
 | `npx genkit start -- <run command>` | Start the Developer UI with your app as the entry point |
 | `npx genkit flow:run <flow> '<json>'` | Run one flow from the terminal |
 | `npx genkit flow:batchRun <flow> <file>` | Run a flow over a JSON batch of inputs |

@@ -49,7 +49,7 @@ try:
     print(f"[PASS] Sentry SDK installed (version: {sentry_sdk.VERSION})")
 except ImportError:
     print("[FAIL] Sentry SDK not installed")
-    print("   Run: pip install sentry-sdk")
+    print('   Run: pip install "sentry-sdk>=2.0.0,<3.0"')
     sys.exit(1)
 
 print()

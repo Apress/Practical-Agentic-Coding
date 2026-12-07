@@ -163,6 +163,13 @@ When you finish, AI-DLC is installed and working, and you have a tested, shipped
   cp -R ~/aidlc-rules/aws-aidlc-rule-details .kiro/
   ```
 
+  Then open the folder in Kiro (File > Open Folder) and trust it. As of
+  December 7, 2026, Kiro opens a folder you have not trusted in Restricted Mode
+  and does not load its steering files. Run **Workspaces: Manage Workspace
+  Trust**, choose **Trust Folder**, then run **Developer: Reload Window**. In
+  Kiro CLI 2.33 or later, a V3 session asks whether you trust the folder the
+  first time. Choose **Trust, continue**.
+
   For other tools, see the README on the repository's [`v1` branch](https://github.com/awslabs/aidlc-workflows/tree/v1).
   It has the 1.x steps for Cursor, GitHub Copilot, Amazon Q, Cline, and Codex.
   It also has PowerShell and CMD variants. The `main` branch README covers 2.x only.

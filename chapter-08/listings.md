@@ -147,12 +147,15 @@ As of November 7, 2026, the VS Code extension's chat panel does not read `defaul
 ```json
 {
   "sandbox": {
-    "enabled": true
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true
   }
 }
 ```
 
 Or run `/sandbox` in a session. Enables OS-level confinement of Bash commands; used in Challenge Lab 2. How the sandbox layer differs from permission rules is explained in Chapter 8.
+
+As of December 7, 2026, this listing differs from the printed version by one key. The book prints only `"enabled": true`. Since Claude Code 2.1.324, `"enabled": true` alone keeps the permission prompts for sandboxed commands. To run sandboxed commands without a prompt, as Section 8.3 describes for auto-allow mode, keep `"autoAllowBashIfSandboxed": true` in the `sandbox` block, or pick auto-allow on the Mode tab of `/sandbox`. Deny rules and content-scoped ask rules still apply. See [Sandbox modes](https://code.claude.com/docs/en/sandboxing#sandbox-modes).
 
 ---
 
@@ -391,8 +394,8 @@ The chapter's lookup tables are in the book: available tools and their default p
 - A hook exit code other than 0 or 2 is a non-blocking error: the operation continues, and the transcript shows a hook error notice.
 - PostToolUse hooks cannot block, because the tool already ran; exit 2 there shows stderr to Claude.
 - The default timeout for a command hook is 600 seconds.
-- The built-in Explore sub-agent runs on the main conversation's model.
-- The sandbox is off until you enable it, and it covers Bash commands on macOS, Linux, and WSL2; native Windows runs commands unsandboxed.
+- The built-in Explore sub-agent runs on the main conversation's model. One exception: when the main conversation runs Fable with a Claude subscription, an Anthropic Console account, or an LLM gateway set through `ANTHROPIC_BASE_URL`, Explore runs on the `opus` model.
+- The sandbox is off until you enable it, and it covers Bash commands on macOS, Linux, and WSL2. Native Windows runs commands unsandboxed. Enabling it does not auto-allow commands unless `sandbox.autoAllowBashIfSandboxed` is `true` (default `false` from Claude Code 2.1.324).
 - An interactive session with no permission mode configured starts in `auto` (Claude Code 2.1.283 and later), and the CLI shows `default` as Manual. Start with `claude --permission-mode default`, or set `permissions.defaultMode`, to be asked before each edit and command.
 
 ---
@@ -415,7 +418,7 @@ Anthropic archived its reference Postgres and GitHub servers in 2025. Package na
 Only `name` and `description` are required.
 
 - `tools` takes a comma-separated list. Omit it to inherit every tool.
-- `model` takes `sonnet`, `opus`, `haiku`, a full model ID, or `inherit`.
+- `model` takes `sonnet`, `opus`, `haiku`, `fable`, a full model ID, or `inherit`.
 
 ```markdown
 ---

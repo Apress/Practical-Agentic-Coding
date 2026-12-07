@@ -14,12 +14,12 @@ When to use these patterns and why: Chapter 11, Sections 11.3, 11.4, and 11.5.
 > - Version 2 drops `--format json`. So `--plan` never gets the JSON report the gate parses, and the gate blocks.
 > - A version 2 `scan --json` report uses a different schema. This gate reads it as $0 and approves. Do not pass one with `--breakdown`.
 >
-> For `--plan`, install the 0.10 CLI (v0.10.47 from
+> For `--plan`, install the 0.10 CLI (v0.10.54 from
 > github.com/infracost/infracost/releases). Or produce the report with the 0.10
 > image the workflow pins, and pass it with `--breakdown`:
 
 ```bash
-docker run --rm -e INFRACOST_API_KEY -v "$PWD:/src" infracost/infracost:ci-0.10.47 \
+docker run --rm -e INFRACOST_API_KEY -v "$PWD:/src" infracost/infracost:ci-0.10.54 \
     breakdown --path /src/terraform/plan.json --format json --out-file /src/infracost.json
 python3 cost-guardrails.py --breakdown infracost.json --budgets .github/budget-limits.json
 ```

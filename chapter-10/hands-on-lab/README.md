@@ -4,9 +4,13 @@
 > Claude Code with agent definitions and hooks. Its files are in
 > [`../code-examples/`](../code-examples/). Do the main lab first.
 
-> **Model note (as of November 7, 2026).** `claude-sonnet-4-5` retires on
-> November 30, 2026. If your `.env` names it, change it. The default model is
-> `claude-sonnet-4-6`. See the note in `.env.example` before you switch models.
+> **Model note (as of December 7, 2026).** The default model is
+> `claude-sonnet-5-5`. `claude-sonnet-4-5` retired on November 30, 2026, and
+> calls that name it fail. If your `.env` names `claude-sonnet-4-5` or
+> `claude-sonnet-4-6`, change it. `claude-sonnet-4-6` still runs and is served
+> until at least February 17, 2027. See the note in `.env.example` before you
+> switch models. Retirement dates:
+> https://platform.claude.com/docs/en/about-claude/model-deprecations
 
 In this lab you write three of the chapter's coordination patterns in Python.
 You use the Anthropic Python SDK, with Redis for messaging. The patterns are:
@@ -51,17 +55,19 @@ and 10.8) takes a separate 90-120 minutes.
 - **Git**
 - Network access for API calls
 
-`requirements.txt` pins the Anthropic SDK below 1.0 on purpose:
+`requirements.txt` pins the Anthropic SDK to 0.47 or later and below 1.0:
 
-- The agents pass a `temperature` to every `messages.create()` call.
-- SDK 1.x removed that argument. It raises `TypeError: AsyncMessages.create() got an unexpected keyword argument
-  'temperature'`.
-- The agents would catch that error and turn it into `"status": "failed"`
-  results.
+- For a model name that starts with `claude-sonnet-5-5`, the agents send
+  `thinking={"type": "between_tools"}`. SDK 0.47 is the first release that
+  accepts the `thinking` argument.
+- Claude Sonnet 5.5 returns a 400 error for a non-default `temperature`, so
+  the agents no longer send one. The per-call values in the agent code stay as
+  labels and are not sent.
+- With up-front thinking off and no tools, each reply is text. The agents
+  return the first text block of every reply, so a model that thinks by default
+  also works.
 
-The default model, `claude-sonnet-4-6`, accepts a temperature. It does not
-think unless asked. For the model retirement date, see the model note at the
-top of this file.
+For the model retirement dates, see the model note at the top of this file.
 
 ## Setup Instructions
 

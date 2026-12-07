@@ -4,10 +4,11 @@ Install and configure GitHub Copilot. For the latest steps, see GitHub's own gui
 
 What Copilot's modes and surfaces are for, and when to use each: Chapter 7, Section 7.3.
 
-> **Current tool behavior (as of November 7, 2026).** These differ from the printed book:
+> **Current tool behavior (as of December 7, 2026).** These differ from the printed book:
 >
 > - **Edit mode is retired.** VS Code deprecated it in version 1.110. VS Code 1.126 and later offer it only when Agent mode is disabled by policy. There is no `/edit` command. See "Agent Mode with a fixed working set" below.
 > - **Names.** The book's "Copilot Async Agent" is the Copilot cloud agent. The book's mission control is the agents page at github.com/copilot/agents.
+> - **VS Code harness.** VS Code 1.146 (November 2026) deprecated the Local harness and removes it in February 2027. New sessions use the Copilot harness. It does not load `*.prompt.md` prompt files, chat participants such as `@github`, or tool sets. It reads MCP servers from `.mcp.json`, not `.vscode/mcp.json`. To move older customizations, run **Chat: Open Customizations** and select **Migrations**. [Move from Local to Copilot](https://code.visualstudio.com/docs/agents/run/move-to-copilot)
 
 ## Prerequisites
 
@@ -68,7 +69,7 @@ Plug 'github/copilot.vim'
 
 ### Create Repository Instructions
 
-Open the Copilot chat in VS Code and type `/init`. Copilot analyzes the project and generates or updates the workspace instructions. Check which file it wrote, then review it. (The Copilot CLI's `/init` writes `.github/copilot-instructions.md`.)
+Open the Copilot chat in VS Code and type `/init`. If the command is not offered, run **Chat: Open Customizations**, open **Instructions**, select **+** next to **Workspace**, and choose the project instructions file offered for the Copilot harness (VS Code documents `.github/copilot-instructions.md` or `AGENTS.md` for it). If `.github/copilot-instructions.md` is not offered, create that file directly at the repository root. Ask the agent to fill it in from the project, then review the result. (The Copilot CLI's `/init` or `copilot init` writes or updates `.github/copilot-instructions.md`.)
 
 To write the file by hand:
 
@@ -223,6 +224,8 @@ The cloud agent is not part of Copilot Free. On Business and Enterprise plans it
    - Which repos can use Copilot
    - Allowed AI models
    - Data handling settings
+
+Set allowed models per organization in the organization's model settings, or once for the enterprise. As of December 7, 2026, GitHub has closed the preview of enterprise targeted model rules to new users (December 1, 2026). Support for targeted model rules ends on January 12, 2027. GitHub migrates any that remain and removes the feature. [Targeted model rules](https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/)
 
 Organization custom instructions live on their own page, Copilot > Custom instructions. They are not under Policies.
 

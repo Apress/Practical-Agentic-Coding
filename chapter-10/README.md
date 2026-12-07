@@ -2,12 +2,16 @@
 
 Agent definitions, hooks, and labs for Chapter 10.
 
-> **ASH install (as of October 31, 2026).** Install ASH with an interpreter
+> **ASH install (as of December 7, 2026).** Install ASH with an interpreter
 > pin, as ASH's install guide shows:
-> `pipx install --python python3.12 'automated-security-helper[cdk] @ git+https://github.com/awslabs/automated-security-helper.git@v3'`
-> Any Python from 3.10 to 3.14 works. Without the pin, pipx or uv can pick
-> Python 3.15, and the install fails there. Install from GitHub only. The PyPI
-> package named `automated-security-helper` is not ASH.
+> `pipx install --python python3.12 'automated-security-helper[cdk] @ git+https://github.com/awslabs/automated-security-helper.git@v3.8.0'`
+> Any Python from 3.10 to 3.14 works with ASH 3.8.0. ASH's next release raises
+> the floor to 3.11, so use 3.11 or later to stay ahead of it. Without the pin,
+> pipx or uv can pick Python 3.15, and the install fails there. The book's
+> `@v3` tag still works. It is frozen at v3.8.0 and no longer follows releases,
+> so pin a release tag. ASH 3.8.0 changed its exit codes. See the note in
+> `code-examples/hooks/pre-commit-security-scan.sh`. Install from GitHub only.
+> The PyPI package named `automated-security-helper` is not ASH.
 
 ## What's here
 
@@ -78,6 +82,15 @@ For the main lab (Sections 10.7 and 10.8):
   loop needs the scan to flag the hardcoded secret seeded by
   `code-examples/fixtures/security_config.py`. To install ASH, see the ASH
   install note at the top of this file.
+- On Microsoft Foundry or Google Cloud's Agent Platform, Claude Code v2.1.332
+  or later (run `claude update`). Earlier versions resolve `model: sonnet` to
+  Sonnet 4.5, which retired there on November 30, 2026. On Foundry, also deploy
+  `claude-sonnet-5-5` or set `ANTHROPIC_DEFAULT_SONNET_MODEL` to a model you
+  have deployed. On Amazon Bedrock, `sonnet` still resolves to Sonnet 4.5. Set
+  `ANTHROPIC_DEFAULT_SONNET_MODEL` there to a Sonnet your account has enabled.
+  See "Pin models for third-party deployments" on the
+  [Claude Code model configuration page](https://code.claude.com/docs/en/model-config)
+  (as of December 7, 2026).
 - On Windows, WSL. The hook scripts are bash (see
   [code-examples/README.md](./code-examples/README.md)).
 - For the Section 10.8 challenge, turn on Claude Code's experimental agent

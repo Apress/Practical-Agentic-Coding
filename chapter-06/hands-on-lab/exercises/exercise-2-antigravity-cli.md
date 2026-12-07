@@ -128,7 +128,7 @@ For the non-interactive equivalent:
 agy -p "Diagnose why npm run build fails and propose a fix"
 ```
 
-In print mode, nobody is there to approve the build command. agy soft-denies it, and the agent works from the source alone. To let it run the build, first add a rule to `~/.gemini/antigravity-cli/settings.json`:
+This step describes the default mode. As of December 7, 2026 (agy 1.5.7 and later), `-p` starts in Auto mode where it is available, and Auto runs the build in the terminal sandbox without asking. Set `"agentMode": ""` in `~/.gemini/antigravity-cli/settings.json` to get the behavior below. In print mode, nobody is there to approve the build command. agy soft-denies it, and the agent works from the source alone. To let it run the build, first add a rule to `~/.gemini/antigravity-cli/settings.json`:
 
 ```json
 {
@@ -273,7 +273,7 @@ jobs:
           echo "$HOME/.local/bin" >> $GITHUB_PATH
           # Headless auth: GEMINI_API_KEY only takes effect with this setting.
           mkdir -p ~/.gemini/antigravity-cli
-          echo '{"modelProvider": "gemini"}' > ~/.gemini/antigravity-cli/settings.json
+          echo '{"modelProvider": "gemini", "agentMode": ""}' > ~/.gemini/antigravity-cli/settings.json
 
       - name: AI Code Review
         env:
@@ -358,7 +358,7 @@ This prompt also needs a `permissions.allow` rule for the `npm outdated` command
 
 - The Antigravity CLI takes prompts. It has no subcommands.
 - `agy -p "..."` is the scriptable one-shot form.
-- For CI, add `--dangerously-skip-permissions --sandbox`. Headless runs soft-deny unapproved tool calls and still exit zero.
+- For CI, add `--dangerously-skip-permissions --sandbox`. Headless runs soft-deny unapproved tool calls and still exit zero. Pin the mode in CI with `"agentMode"` in settings. As of December 7, 2026 (agy 1.5.7 and later), an unset mode means `auto` where available.
 - Skills (`.agents/skills/<name>/SKILL.md`) add plain slash commands to the agent.
 - The permission presets and the trust prompt control what the agent may do. Keep them on.
 

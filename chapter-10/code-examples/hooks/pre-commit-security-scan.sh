@@ -10,9 +10,13 @@
 # REPORT line through its if block with an exit-code check, because ASH does not
 # print Bandit's JSON. ASH exits 2 when it finds issues at or above
 # --min-severity; any other non-zero code means the scan reached no verdict:
-#   ash --mode local --source-dir . --min-severity high >/dev/null 2>&1; rc=$?
+#   ash --mode local --source-dir . --min-severity high --no-fail-on-incomplete-scanners --allow-stale-content-db >/dev/null 2>&1; rc=$?
 #   [ "$rc" -eq 2 ] && { echo "Blocked: ASH found high-severity issues. Run 'ash report' for details." >&2; exit 2; }
 #   [ "$rc" -ne 0 ] && echo "pre-commit-security-scan: ASH exited $rc without a verdict; not blocking" >&2
+# As of December 7, 2026: ASH 3.8.0 and later exit 1 when a scanner is MISSING
+# or a scanner database is stale, and exit 1 outranks findings. The two flags
+# keep exit 2 as the block signal. Exit codes 3 to 5 are configuration, policy,
+# or usage errors.
 
 # Read the hook payload (JSON on stdin): the Bash command is in
 # .tool_input.command.

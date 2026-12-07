@@ -57,15 +57,15 @@ class SwarmConfig(BaseSettings):
 
     # Agent Configuration
     dev_agent_model: str = Field(
-        default="claude-sonnet-4-6",
+        default="claude-sonnet-5-5",
         description="Model for developer agent"
     )
     qa_agent_model: str = Field(
-        default="claude-sonnet-4-6",
+        default="claude-sonnet-5-5",
         description="Model for QA agent"
     )
     scrum_agent_model: str = Field(
-        default="claude-sonnet-4-6",
+        default="claude-sonnet-5-5",
         description="Model for Scrum Master agent"
     )
     agent_max_tokens: int = Field(
@@ -74,7 +74,7 @@ class SwarmConfig(BaseSettings):
     )
     agent_temperature: float = Field(
         default=0.7,
-        description="Temperature for agent responses"
+        description="Not sent to the API. Claude Sonnet 5.5 accepts only the default."
     )
 
     # Logging Configuration

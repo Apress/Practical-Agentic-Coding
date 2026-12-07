@@ -1,6 +1,6 @@
 # Key Advancements in Agentic Coding
 
-Chapter 16, Section 16.7 of *Practical Agentic Coding* says that the companion repository tracks significant enhancements in the agentic AI coding industry. This file is that log. It lists key advancements in the tools and practices the book covers, current as of November 7, 2026.
+Chapter 16, Section 16.7 of *Practical Agentic Coding* says that the companion repository tracks significant enhancements in the agentic AI coding industry. This file is that log. It lists key advancements in the tools and practices the book covers, current as of December 7, 2026.
 
 **What belongs here:** advancements large enough to affect how you apply the book. Examples:
 
@@ -35,11 +35,17 @@ This file covers changes in the industry. Corrections to book content go in [err
 
 ## Entries
 
+### 2026-07: The Digital Omnibus on AI moves the EU AI Act's high-risk dates
+
+- **Area:** other
+- **What changed:** Regulation (EU) 2026/1744, the "Digital Omnibus on AI", took effect on July 27, 2026. It moved the EU AI Act's high-risk obligations to December 2, 2027 for Annex III systems and to August 2, 2028 for Annex I systems. The rest of the Act applied from August 2, 2026, with some exceptions. On December 2, 2026, a new prohibition took effect on systems that generate non-consensual sexual content or child sexual abuse material, and the transitional period ended for Article 50(2) marking of synthetic content by systems already on the market before August 2, 2026. Sources: [European Commission, AI Act policy page](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), [AI Act implementation timeline](https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act), [Regulation (EU) 2026/1744](http://data.europa.eu/eli/reg/2026/1744/oj).
+- **Chapters affected:** Chapter 12, Section 12.1 says the Act "reached full applicability in August 2026". That is an erratum (see [errata.md](../errata.md)). Chapter 12, Section 12.6 and Chapter 16, Section 16.2 hold as written. The compliance mapping in Chapter 12 still applies; only the dates by which a high-risk system must meet it moved.
+
 ### 2026-07: MCP specification 2026-07-28 makes the protocol stateless
 
 - **Area:** protocols
 - **What changed:** The Model Context Protocol's current revision, 2026-07-28, drops the `initialize` handshake and protocol-level sessions. Every request carries its protocol version and client capabilities. Servers describe themselves through a new `server/discover` call. The revision deprecates Roots, Sampling, and Logging. It formally deprecates the older HTTP+SSE transport in favor of Streamable HTTP. It also defines how to interoperate with clients and servers on 2025-11-25 and earlier. Version 2 of the official TypeScript SDK (`@modelcontextprotocol/server` and `@modelcontextprotocol/client`, July 2026) and Python SDK (`mcp` 2.0, July 2026) implement it. The TypeScript v1 line (`@modelcontextprotocol/sdk`) stays on 2025-11-25 and receives fixes for at least six months after v2's release. Sources: [modelcontextprotocol.io/specification/2026-07-28/changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog), [github.com/modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk).
-- **Chapters affected:** Chapter 4, Section 4.2; Chapter 8, Section 8.4; Chapter 11, Sections 11.2 and 11.4; Chapter 16, Section 16.2. The book's guidance holds as written. The `mcpServers` entries it shows (stdio commands and `"type": "http"` endpoints) are unchanged. The Chapter 8 lab's custom server is built on the v1 SDK.
+- **Chapters affected:** Chapter 4, Section 4.2; Chapter 8, Section 8.4; Chapter 11, Sections 11.2 and 11.4; Chapter 16, Section 16.2. The book's guidance holds as written. The `mcpServers` entries it shows (stdio commands and `"type": "http"` endpoints) are unchanged. The Chapter 8 lab's custom server is built on the v1 SDK. The SDK's maintainers keep v1 on bug fixes and security updates for at least six months after the v2 release of July 27, 2026, so that window ends no earlier than January 27, 2027. Pin `@modelcontextprotocol/sdk@1` for the lab, and plan a move to v2 after that. Source: [github.com/modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk).
 
 ### 2026-09: TypeSafe introduces System One models and Jev
 
@@ -57,7 +63,7 @@ This file covers changes in the industry. Corrections to book content go in [err
 
 - **Area:** models
 - **What changed:** Google released Gemini 4 Argon (`gemini-4-argon`) to general availability on October 13, 2026. The Gemini API documentation calls it Google's flagship reasoning model. Antigravity offers it on Google AI Pro (paid, or a trial on eligible premium devices), Ultra, and Enterprise plans. Genkit's `googleAI` plugin lists it from Genkit 1.43.0. Sources: [ai.google.dev/gemini-api/docs/changelog](https://ai.google.dev/gemini-api/docs/changelog), [antigravity.google/docs/models](https://antigravity.google/docs/models), [Genkit JS 1.43.0](https://github.com/genkit-ai/genkit/releases/tag/genkit%401.43.0).
-- **Chapters affected:** Chapter 6, Sections 6.1, 6.3, 6.5, and 6.6 (model tiers). The book describes tiers rather than model names, so its guidance holds. Where it asks for a Pro-class or thinking-tier model, pick the deepest reasoning model your plan lists. The Genkit plugin lists the `gemini-flash-latest` and `gemini-pro-latest` aliases that the MoneyMind prompts use. Run the Section 16.6 checks before you adopt it.
+- **Chapters affected:** Chapter 6, Sections 6.1, 6.3, 6.5, and 6.6 (model tiers). The book describes tiers rather than model names, so its guidance holds. Where it asks for a Pro-class or thinking-tier model, pick the deepest reasoning model your plan lists. The Genkit plugin lists the `gemini-flash-latest` and `gemini-pro-latest` aliases that the MoneyMind prompts use. Run the Section 16.6 checks before you adopt it. Update, December 7, 2026: Gemini 4 Argon left Antigravity's Pro and Ultra plans on November 30, 2026 (Enterprise keeps it), and the Gemini API deprecated `gemini-4-argon` on December 1, 2026. See the 2026-12 entry below.
 
 ### 2026-10: Cursor releases its Agent SDK
 
@@ -108,3 +114,63 @@ This file covers changes in the industry. Corrections to book content go in [err
 - **Area:** billing
 - **What changed:** On November 4, 2026, Kiro introduced credit pooling, labeled Credit sharing in the Kiro console. Each Kiro Enterprise seat adds its monthly credits to one shared pool. Admins cap usage per user, per group, or per profile. At introduction it was the only option for Kiro profiles created from then on. Existing customers switch with a one-way wizard that cancels each user's individual subscription. Sources: [kiro.dev/changelog/general/credit-pooling](https://kiro.dev/changelog/general/credit-pooling/), [kiro.dev/docs/enterprise/credit-pooling](https://kiro.dev/docs/enterprise/credit-pooling/).
 - **Chapters affected:** Chapter 15, Section 15.7 (price a Kiro rollout as seats plus pooled credits instead of per-user plans) and Chapter 14 (set group limits for each pilot team). See the ["Go further with Kiro" list](../chapter-05/README.md#go-further-with-kiro) for details. Chapter 5, Section 5.1 holds as written. Credits remain the unit, and each model has its own credit cost.
+
+### 2026-11: Kiro renames Autopilot to Accept file changes
+
+- **Area:** tools
+- **What changed:** On November 10, 2026, Kiro IDE 1.4.154 replaced the Autopilot switch in chat with a permission mode menu. The modes are Supervised, Accept file changes (formerly Autopilot), and Approve for me. Accept file changes works the way Autopilot did. Chats where Approve for me is not available still show the Autopilot switch. Sources: [kiro.dev/changelog/ide/1-4-154](https://kiro.dev/changelog/ide/1-4-154/), [kiro.dev/docs/ide/chat/autopilot](https://kiro.dev/docs/ide/chat/autopilot/).
+- **Chapters affected:** Chapter 5, Section 5.7, Phase 1, which names Auto-Pilot mode and links footnote 18 to a page that has moved. The book's guidance holds. Read "Accept file changes" wherever the book says Auto-Pilot, and keep the lab in Supervised mode as it instructs.
+
+### 2026-11: VS Code retires the Copilot Local harness
+
+- **Area:** tools
+- **What changed:** VS Code 1.146 (November 11, 2026) deprecated the Local harness for Copilot chat. It is frozen and is removed in February 2027, together with the enterprise setting `vscode.temporaryDefaultToLocalHarness`. The Copilot harness, the default for new sessions since 1.143, does not load `*.prompt.md` prompt files, chat participants, or user-defined tool sets. It reads custom agents and instructions from `.github/agents` and `.github/instructions`, and MCP servers from `.mcp.json` instead of `.vscode/mcp.json`. Hooks need manual conversion. Sources: [code.visualstudio.com/updates/v1_146](https://code.visualstudio.com/updates/v1_146), [github.blog changelog, November 16, 2026](https://github.blog/changelog/2026-11-16-vs-code-retires-the-local-harness-in-february-2027).
+- **Chapters affected:** Chapter 7, Sections 7.3 and 7.6. The book's guidance on instructions files and agent mode holds. Before February 2027, start a new session with Copilot as the Session Target, run Chat: Open Customizations, and review the Migrations list. The repository's Chapter 7 README and lab notes say what moved.
+
+### 2026-11: The Antigravity CLI makes Auto the default agent mode
+
+- **Area:** tools
+- **What changed:** agy 1.5.7 (November 12, 2026) changed the default Agent Mode from Default to Auto. Sessions with no saved mode, including headless `agy -p` runs, start in Auto wherever Auto is available. In Auto, workspace edits and sandboxed or safe commands run without approval, and commands that would leave the sandbox go to Auto's reviewer first. To keep the earlier behavior, choose Default for Agent Mode in `/config`, which writes `"agentMode": ""`, and pin the mode in CI. Source: [Antigravity CLI changelog](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md).
+- **Chapters affected:** Chapter 6, Sections 6.4 and 6.6. The book describes Default as the starting mode. Read its approval steps as the behavior of Default mode, and set the mode explicitly in scripts and CI. The repository's Chapter 6 notes carry the exact settings.
+
+### 2026-11: Claude Code in Slack retires in favor of Claude Tag
+
+- **Area:** tools
+- **What changed:** The earlier Claude Code in Slack is retired, and Claude Code 2.1.334 (December 1, 2026) removed its remaining answers in workspaces not connected to Claude Tag. On Team and Enterprise plans, Claude Tag replaces it as a new version of the same `@Claude` app. An Owner sets it up once, it acts under one team identity in channels, and its GitHub access must be configured again. Claude Tag is not offered on Pro, Max, and Ultra plans. Those users start tasks in Projects or cloud sessions. Sources: [code.claude.com/docs/en/slack](https://code.claude.com/docs/en/slack), [Claude Tag migration guide](https://claude.com/docs/claude-tag/admins/migrate-from-earlier).
+- **Chapters affected:** Chapter 8, Section 8.4 lists Claude Code in Slack among the deployment surfaces. The book's guidance on multi-platform deployment holds. Read "Claude Tag" for the Slack surface, and plan for one team identity when you set channel permissions.
+
+### 2026-11: Cursor becomes Grok Build
+
+- **Area:** tools
+- **What changed:** On November 30, 2026, Cursor's maker brought Cursor and its other coding products together under one name, Grok Build. The Cursor desktop app is now the Grok Build desktop app, and the Grok Build terminal product carries Cursor's agent harness. The announcement says the IDE, agent sessions, and third-party models work as before, and that command-line and API automations that call `agent` keep working. The download page, the `cursor` package, `cursor-agent`, and the `.cursor/` configuration paths keep the Cursor name. From December 7, 2026, tag `@Build` instead of `@Cursor` in Slack, GitHub, Linear, Jira, and other apps. The same day, cloud agents started from shared surfaces became multiplayer by default: an agent runs under the identity and billing of the teammate steering it, uses a team-owned service account on its machine, and no longer loads personal secrets, files, or skills. The product documentation moved from cursor.com/docs to [docs.grok.com/build](https://docs.grok.com/build). Sources: [grok.com/news/cursor-is-now-grok-build](https://grok.com/news/cursor-is-now-grok-build), [cursor.com/changelog](https://cursor.com/changelog).
+- **Chapters affected:** Chapter 7 names Cursor throughout, and Chapter 10, Section 10.3 and Chapter 12, Section 12.3 discuss who an agent acts as. The book's guidance holds as written. Read "Cursor" as the product now called Grok Build where the name matters, and move team secrets and skills to team or environment configuration before you use shared agents.
+
+### 2026-11: Antigravity changes its Gemini model lineup by plan
+
+- **Area:** models
+- **What changed:** On November 30, 2026, Gemini 3.8 Flash left the Antigravity Free, Plus, Pro, and Ultra plans, and Gemini 4 Argon left Pro and Ultra. Both remain on Enterprise. Gemini 4 Hydrogen is now the only Gemini model on Free and Plus, and the default there. Paid plans get Gemini 4 Neon, Gemini 4 Carbon, and the Orchestrator, and Claude Sonnet 5.5 and Claude Opus 5.5 replaced the Claude 4.6 models with a separate quota. No Gemini 4 model carries a Flash or Pro name. Source: [antigravity.google/docs/models](https://antigravity.google/docs/models).
+- **Chapters affected:** Chapter 6, Sections 6.1, 6.3, and 6.6. The book describes model tiers rather than fixed names, so its guidance holds. Where it says the Flash-class model, pick Gemini 4 Hydrogen on Free and Plus. The repository's Chapter 6 setup notes list the current picker.
+
+### 2026-12: Amazon Ergo, an open-weights model for software engineering
+
+- **Area:** models
+- **What changed:** On December 1, 2026, Amazon released Amazon Ergo, "a frontier open weight model for software engineering and agentic workflows". It is a 1.1-trillion-parameter mixture-of-experts model with 55 billion active parameters and a 1M-token context window. The weights are on Hugging Face under the Amazon Ergo Open-Weights License, which allows commercial use under its acceptable use policy. The hosted model runs on Amazon Bedrock and in the Bedrock AgentCore harness as `amazon.ergo-1.0`. Kiro offers it as an experimental model on paid plans. The smallest checkpoint is about 626 GB and the model card gives no hardware guidance, so treat self-hosting as a server-class deployment. Sources: [aws.amazon.com/ergo](https://aws.amazon.com/ergo/), [huggingface.co/Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo), [kiro.dev/blog/ergo](https://kiro.dev/blog/ergo/).
+- **Chapters affected:** Chapter 5, Section 5.1 (model choice in Kiro) and Chapter 16, Section 16.2 (local and open models). The book's guidance holds as written. Kiro's Auto model selection does not route to experimental models, so the Chapter 5 lab is unchanged. Run the Section 16.6 checks before you adopt it.
+
+### 2026-12: Gemini 4 Argon is deprecated in favor of Gemini 4 Carbon
+
+- **Area:** models
+- **What changed:** On December 1, 2026, Google deprecated `gemini-4-argon` in the Gemini API. From December 15, 2026, its requests route to `gemini-4-carbon` with the same schema and rate limits. Carbon may use more thinking tokens, so check `thinking_level`, `max_output_tokens`, and client timeouts. The same day, `gemini-2.5-pro` requests began routing to `gemini-3.8-flash` and `gemini-2.5-flash` to `gemini-3.5-flash-lite`; Google asks 2.5 Pro users to check the migration guide for breaking API changes. Source: [aistudio.google.com/docs/changelog](https://aistudio.google.com/docs/changelog).
+- **Chapters affected:** Chapter 6, Sections 6.1, 6.3, 6.5, and 6.6. This supersedes the entry "2026-10: Gemini 4 Argon becomes Google's flagship reasoning model" above. The book describes tiers rather than model names, so its guidance holds. Where it asks for the deepest reasoning model, pick Gemini 4 Carbon. The MoneyMind lab uses the `-latest` aliases, which Google has not tied to this change.
+
+### 2026-12: AWS DevOps Agent becomes AWS Ops Agent
+
+- **Area:** tools
+- **What changed:** On December 2, 2026, AWS announcements began calling AWS DevOps Agent "AWS Ops Agent (formerly DevOps Agent)" and described it as going deeper into networking (preview), AI workload operations (Amazon Bedrock, AgentCore, and SageMaker), FinOps (preview), and Well-Architected optimization. Code change risk analysis, which reviews code changes for production risks before deployment, became generally available the same day. It is available at no additional cost through February 2, 2027; after that, static analysis and verification testing are billed as separate line items. The documentation path, the `aws devops-agent` CLI command, and the IAM prefix are unchanged. Sources: [AWS Ops Agent adds domain expertise](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/), [code change risk analysis](https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/).
+- **Chapters affected:** Chapter 11, Sections 11.2 and 11.4. The book's guidance holds as written. Where the chapter says "AWS DevOps Agent", read "AWS Ops Agent".
+
+### 2026-12: Sentry removes Seer Code Review and bills Seer by usage
+
+- **Area:** billing
+- **What changed:** On December 8, 2026, Sentry removes Seer Code Review. Automatic reviews and `@sentry review` stop on that date. Autofix, the Seer feature the book covers, stays. On the same date, Seer billing moves from active-contributor pricing to usage-based credits held in a Seer Wallet, which has a daily spend limit. Source: [docs.sentry.io/product/ai-in-sentry/seer](https://docs.sentry.io/product/ai-in-sentry/seer/).
+- **Chapters affected:** Chapter 11, Sections 11.2 and 11.5. The book's guidance on Seer Autofix holds. Size the "adopt" side of the Section 11.2 trade-off on credits, and set the wallet's daily limit before you turn Seer on for a team.

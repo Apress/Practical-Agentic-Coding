@@ -1,14 +1,15 @@
 # Cursor Setup: Quick Reference
 
-Install and configure Cursor. For the latest steps, see Cursor's own guide at [cursor.com/docs](https://cursor.com/docs).
+Install and configure Cursor. For the latest steps, see Cursor's own guide at [docs.grok.com/build](https://docs.grok.com/build).
 
 What Tab, the Agents Window, indexing, rules, and MCP are for, and when to use each: Chapter 7, Section 7.2.
 
-> **Current tool behavior (as of November 7, 2026).** These differ from the printed book:
+> **Current tool behavior (as of December 7, 2026).** These differ from the printed book:
 >
+> - **Grok Build.** The vendor renamed Cursor to Grok Build on November 30, 2026. This guide keeps the name Cursor, as the book does. The download page (cursor.com/download), the Linux package (`cursor`), the `cursor-agent` CLI, and every `.cursor/` path below keep the Cursor name. The docs moved to [docs.grok.com/build](https://docs.grok.com/build), and they call the app's main interface the Agents Window. The `grok` terminal tool (Grok Build 2.0) is a separate product this guide does not use. From December 7, 2026, mention `@Build` instead of `@Cursor` in Slack and other integrations.
 > - **No `@Codebase`, `@Docs`, or `@Web` symbols.** For codebase-wide or web questions, just ask. The agent searches the codebase and the web with its own tools.
 > - **Context mentions that exist.** @-mention the files and folders that matter (`@src/auth.ts`, `@src/routes/`). Use `@Commit` or `@Branch` to bring in git diffs, and `@Chats` for an earlier conversation.
-> - **No separate Inline Edit.** Cmd+K (Ctrl+K) sends the selection to the agent. See the shortcuts table below.
+> - **No separate Inline Edit.** Cmd+K (Ctrl+K) sends the selection to the agent. See the shortcuts table below. The terminal Cmd+K prompt bar is gone too (Cursor 3.28). In the terminal, Cmd+K sends the selection to the agent.
 
 ## Installation
 
@@ -19,6 +20,8 @@ What Tab, the Agents Window, indexing, rules, and MCP are for, and when to use e
    - **macOS**: `.dmg` file
    - **Windows**: `.exe` installer
    - **Linux**: `.deb` (apt), `.rpm` (dnf), or AppImage. Cursor recommends the apt or dnf package over AppImage.
+
+Keep Cursor updated. Versions below the minimum allowed version get an "Update Required" error on agent requests. The cutoff rises about three months after each release (3.18 from December 14, 2026). See [Minimum version policy](https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version).
 
 ### System Requirements
 
@@ -125,7 +128,7 @@ Notes on this file:
 
 ## Keyboard Shortcuts
 
-> Cursor's shortcuts and panel layouts change between releases. Check [cursor.com/docs](https://cursor.com/docs) for the current bindings.
+> Cursor's shortcuts and panel layouts change between releases. Check [docs.grok.com/build](https://docs.grok.com/build) for the current bindings.
 
 ### Essential Shortcuts
 
@@ -228,6 +231,6 @@ If nothing else works:
 
 ## Resources
 
-- [Official Documentation](https://cursor.com/docs)
+- [Official Documentation](https://docs.grok.com/build)
 - [Cursor Forum](https://forum.cursor.com) (the community channel Cursor's docs point to)
 - [Changelog](https://cursor.com/changelog)

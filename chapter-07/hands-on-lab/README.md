@@ -63,11 +63,12 @@ pytest --cov=src               # the test suite the lab has you generate
 | **3. Testing** | Cursor agent chat | Generate and run the test suite |
 | **4. Deployment** | Copilot cloud agent | CI/CD and Azure deployment |
 
-> **Naming note (as of November 7, 2026).**
+> **Naming note (as of December 7, 2026).**
 >
+> - The vendor renamed Cursor to Grok Build on November 30, 2026. This lab keeps the name Cursor, as the book does. The download page (cursor.com/download), the Linux package (`cursor`), the `cursor-agent` CLI, and every `.cursor/` path in this lab keep the Cursor name. The docs moved to [docs.grok.com/build](https://docs.grok.com/build), and they call the app's main interface the Agents Window. The `grok` terminal tool (Grok Build 2.0) is a separate product this lab does not use. From December 7, 2026, mention `@Build` instead of `@Cursor` in Slack and other integrations.
 > - Prompts labeled "Prompt to Composer" go into Cursor's agent chat. It runs them on the Composer model. "Composer" is the model's name. The surface is the Agents Window.
 > - The book calls Phase 4's agent the "Copilot Async Agent". GitHub calls it the Copilot cloud agent.
-> - Shortcuts and panel layouts change between releases. See [cursor.com/docs](https://cursor.com/docs).
+> - Shortcuts and panel layouts change between releases. See [docs.grok.com/build](https://docs.grok.com/build).
 
 The prompts below are the ones printed in Section 7.6. Where this file adds a step or a note that the book does not have, it says so.
 
@@ -111,7 +112,7 @@ linkforge/
 
 Before you start, check that you have:
 
-- [ ] Cursor IDE installed ([download](https://cursor.com))
+- [ ] Cursor IDE installed ([download](https://cursor.com)) and updated (versions below 3.18 stop working on December 14, 2026)
 - [ ] GitHub Copilot enabled in VS Code
 - [ ] Python 3.11+ installed
 - [ ] Docker and Docker Compose installed
@@ -336,10 +337,10 @@ Approve the permission requests as they come up. The reference implementation's 
 
 1. Open the LinkForge folder in VS Code.
 2. Sign in with a Copilot-enabled GitHub account. Hover over the Copilot icon in the Status Bar and select **Use AI Features**.
-3. In the Copilot chat, run `/init`. Copilot analyzes the project and writes its instructions file.
+3. In the Copilot chat, run `/init`. If your VS Code does not offer `/init`, run **Chat: Open Customizations** from the Command Palette, open the **Instructions** tab, select **+** next to **Workspace**, and choose the project instructions file offered for the Copilot harness (VS Code documents `.github/copilot-instructions.md` or `AGENTS.md` for it). If `.github/copilot-instructions.md` is not offered, create that file directly at the repository root. Then ask the agent to fill it in from the project.
 4. Read the generated file. Correct anything it got wrong about the project before you continue.
 
-Current VS Code documents `/init` as "generate or update workspace instructions" and does not name the file. The book expects `.github/copilot-instructions.md`. That is also the file the Copilot CLI's `/init` writes.
+As of December 7, 2026, no VS Code documentation page lists `/init`. VS Code documents the Customizations editor path above instead. The book expects `.github/copilot-instructions.md`, which VS Code lists as a supported project instructions file for the Copilot harness. The Copilot CLI's `/init` and `copilot init` write or update `.github/copilot-instructions.md`.
 
 ### Step 2: Push to GitHub
 
@@ -354,7 +355,7 @@ git remote add origin https://github.com/YOUR_USERNAME/linkforge.git
 git push -u origin main
 ```
 
-If you are new to this, ask Copilot in chat. The book's version of the prompt is `@github Help me with instructions to push this GitHub project to the agenticcoders account.` As of November 7, 2026, the default Copilot harness in VS Code does not support chat participants such as `@github`. Leave the prefix off and use your own account name.
+If you are new to this, ask Copilot in chat. The book's version of the prompt is `@github Help me with instructions to push this GitHub project to the agenticcoders account.` As of December 7, 2026, the Copilot harness, the VS Code default, does not support chat participants such as `@github`. VS Code removes the older Local harness, which did, in February 2027. Leave the prefix off and use your own account name.
 
 ### Step 3: Create Deployment Issue
 
@@ -576,7 +577,7 @@ Why Cursor owns Phases 1 to 3 and Copilot's cloud agent owns Phase 4: Chapter 7,
 
 ## Resources
 
-- [Cursor Documentation](https://cursor.com/docs)
+- [Cursor Documentation](https://docs.grok.com/build)
 - [GitHub Copilot Documentation](https://docs.github.com/copilot)
 - [FastAPI Documentation](https://fastapi.tiangolo.com)
 - [SQLAlchemy Async Documentation](https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html)

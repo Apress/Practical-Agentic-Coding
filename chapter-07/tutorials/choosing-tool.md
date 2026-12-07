@@ -33,7 +33,7 @@ Time saved varies widely by team and task mix. Measure your own baseline before 
 ### From Cursor to Copilot
 
 1. Export Cursor settings.
-2. Create `copilot-instructions.md` from your `.cursor/rules`. You can also run `/init` in VS Code chat to generate it.
+2. Create `copilot-instructions.md` from your `.cursor/rules`. You can also run `/init` in VS Code chat to generate it. If `/init` is not offered, use **Chat: Open Customizations** > **Instructions** > **+** next to **Workspace**.
 3. Install Copilot in your preferred IDE.
 4. Set up team governance.
 

@@ -2,11 +2,12 @@
 
 Code examples, hands-on lab, and challenge lab for Chapter 11.
 
-> **Update to Section 11.2 (as of November 7, 2026).**
+> **Update to Section 11.2 (as of December 7, 2026).**
 >
-> - Amazon DevOps Guru stopped accepting new customers on October 29, 2026. It reaches end of support on September 30, 2027. AWS points anomaly detection to Amazon CloudWatch. It points AI-assisted investigation to AWS DevOps Agent, which is generally available. See the [DevOps Guru end-of-support notice](https://docs.aws.amazon.com/devops-guru/latest/userguide/devops-guru-end-of-support.html).
+> - Amazon DevOps Guru stopped accepting new customers on October 29, 2026. It reaches end of support on September 30, 2027. AWS points anomaly detection to Amazon CloudWatch. It points AI-assisted investigation to AWS Ops Agent (formerly AWS DevOps Agent), which is generally available. The docs URL (`docs.aws.amazon.com/devopsagent/`), the `aws devops-agent` CLI command, the API, IAM actions, and managed policy names did not change ([AWS Ops Agent release history](https://docs.aws.amazon.com/devopsagent/latest/userguide/whats-new.html)). See the [DevOps Guru end-of-support notice](https://docs.aws.amazon.com/devops-guru/latest/userguide/devops-guru-end-of-support.html).
 > - Microsoft archived the AI Shell project in January 2026 and does not maintain it. Azure Copilot runs in the Azure portal and the Azure mobile app ([Azure Copilot overview](https://learn.microsoft.com/en-us/azure/copilot/overview)).
 > - Sentry's MCP server searches each dataset with its own tool: `search_errors`, `search_logs`, `search_traces`, `search_metrics`, `search_profiles`, and `search_replays`. The `search_events` tool that Section 11.2 names remains only as a deprecated alias. It does not appear in the tool list. `search_issues` is unchanged ([Sentry changelog](https://sentry.io/changelog/), [toolkit pull request](https://github.com/getsentry/toolkit/pull/1374)).
+> - Sentry removes Seer Code Review on December 8, 2026. Automatic reviews and `@sentry review` stop on that date. Seer Autofix, which Section 11.2 describes, stays. On the same date, Seer billing moves from active-contributor pricing to usage-based credits. You fund a Seer Wallet in organization settings and can set a daily spend limit ([Seer docs](https://docs.sentry.io/product/ai-in-sentry/seer/)).
 
 ## What's here
 

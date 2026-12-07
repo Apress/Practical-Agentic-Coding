@@ -6,9 +6,9 @@ Why governance files matter and how they fit the platform: Chapter 7, Section 7.
 
 ## Generate the file
 
-In VS Code, run the `/init` chat command. It analyzes the project and generates or updates the workspace instructions. Check which file it wrote, then review and refine it.
+In VS Code, run the `/init` chat command. If it is not offered, run **Chat: Open Customizations**, open **Instructions**, select **+** next to **Workspace**, and choose the project instructions file offered for the Copilot harness (VS Code documents `.github/copilot-instructions.md` or `AGENTS.md` for it). If `.github/copilot-instructions.md` is not offered, create that file directly at the repository root. Ask the agent to fill it in from the project, then review and refine it.
 
-The Copilot CLI's `/init` always writes `.github/copilot-instructions.md`.
+The Copilot CLI's `/init` (or `copilot init`) writes or updates `.github/copilot-instructions.md`.
 
 ## File Location
 

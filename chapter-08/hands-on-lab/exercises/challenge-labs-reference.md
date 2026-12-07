@@ -438,7 +438,8 @@ Use these built-in commands during the labs. Run `/help` for the current list. T
 
 | Command | When to use it |
 |---------|-----------------------------|
-| `/code-review` | Bundled skill that reviews the current diff. Run it before every commit. |
+| `/code-review` | Bundled skill that checks your branch and uncommitted changes for bugs and CLAUDE.md violations. Run it before every commit. |
+| `/simplify` | Bundled skill for reuse, simplification, and efficiency cleanups. On most models `/code-review` leaves these out. |
 | `/plan` (or Shift+Tab) | Propose before editing. Use it for every task where the approach matters. |
 | `/rewind` | Roll back to a checkpoint when a fix makes things worse. |
 | `/effort` | Raise reasoning depth for threat modeling and multi-file refactors. |

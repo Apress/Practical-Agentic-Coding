@@ -10,11 +10,11 @@ For the latest flags and steps, see Google's own reference at [antigravity.googl
 
 > **Where agy differs from the printed book**
 >
-> - **`--mode` values.** Use `accept-edits`, `auto`, or `plan`. Leave the flag off for the default mode. agy 1.4.2 warns on `--mode default`.
+> - **`--mode` values.** Use `accept-edits`, `auto`, or `plan`. As of December 7, 2026 (agy 1.5.7 and later), leaving the flag off starts in `auto` where Auto mode is available, and in the default mode elsewhere. Auto is not offered on business or enterprise accounts, so those sessions start in the default mode. To start in the default mode, set `"agentMode": ""` in `~/.gemini/antigravity-cli/settings.json` or choose Default for Agent Mode in `/config`. agy 1.4.2 warns on `--mode default`.
 > - **Starting with a prompt.** Use `agy -i "prompt"`. agy 1.4.2 rejects a bare `agy "prompt"` with "unexpected argument".
 > - **Shift+Tab** also cycles through `auto`. See [Slash Commands](#slash-commands) for where `auto` appears.
 > - **Sandbox (agy 1.4.4 and later).** `--sandbox` and `enableTerminalSandbox` do nothing where the sandbox is unavailable: Windows 10, Windows 11 before 24H2, or Linux hosts that block unprivileged user namespaces. `proceed-in-sandbox` then behaves like `request-review`.
-> - **Print mode approvals.** In `-p` runs, shell commands that need approval are soft-denied. The run still exits 0, with a notice on stderr.
+> - **Print mode approvals.** In `-p` runs, shell commands that need approval are soft-denied. The run still exits 0, with a notice on stderr. In Auto mode (the default where available, agy 1.5.7 and later), workspace edits and sandboxed or safe commands run without approval. Only actions that Auto mode still holds for approval are soft-denied.
 > - **As of November 7, 2026, `--dangerously-skip-permissions`** blocks commands on agy's system command denylist (agy 1.5.2 and later). In `-p` runs on a Gemini Enterprise account, it also denies terminal commands or file access outside the workspace that your administrator requires to be reviewed.
 > - **As of November 7, 2026 (agy 1.5.0 and later), `-p` without `--print-timeout`** waits for background tasks with no time limit. See [CI/CD Integration](#cicd-integration).
 
@@ -66,7 +66,7 @@ Both Windows installers put `agy.exe` in `%LOCALAPPDATA%\agy\bin` and run `agy i
 | `agy -p "prompt"` | One-shot: print the answer and exit (scripts, CI) |
 | `agy -c` / `agy --conversation <id>` | Resume the last conversation, or one by ID |
 | `agy --model <name>` | Session model; `agy models` lists options, `/model` switches live |
-| `agy --mode <accept-edits\|auto\|plan>` | Startup execution mode; leave the flag off for the default mode (agy 1.4.2 warns on `--mode default`) |
+| `agy --mode <accept-edits\|auto\|plan>` | Startup execution mode; leave the flag off for `auto` where available (agy 1.5.7 and later). Set `"agentMode": ""` for the default mode (agy 1.4.2 warns on `--mode default`) |
 | `agy --add-dir <path>` | Add a directory to the workspace (repeatable) |
 | `agy plugin import gemini` | Import legacy Gemini CLI extensions as skills/plugins |
 
@@ -88,7 +88,7 @@ agy -i "Scaffold a Next.js dashboard with a Prisma backend. Follow 'clean archit
 
 You do not need to pipe input. The agent reads files itself. It runs the build or `git` itself when it needs their output.
 
-In print mode, nobody is there to approve those shell commands. They are soft-denied. The run still exits 0, with a notice on stderr. To let a one-liner run commands, do one of these:
+In the default mode, nobody is there in a print run to approve those shell commands. They are soft-denied. The run still exits 0, with a notice on stderr. In Auto mode (the default where available, agy 1.5.7 and later), sandboxed or safe commands run without approval. To let a one-liner run commands in the default mode, do one of these:
 
 - Add `permissions.allow` rules in `~/.gemini/antigravity-cli/settings.json`, such as `"command(git)"` or `"command(regex:npm run (build|lint|test))"`.
 - Run it in an interactive session.
@@ -128,7 +128,7 @@ There are four presets. Switch them in-session with `/permissions`.
 | `strict` | Confirms every non-read-only tool |
 
 - **Sandbox**: Use `--sandbox` at launch, or `enableTerminalSandbox` in settings. It limits what terminal commands can reach. For platforms where it does nothing, see the note at the top of this page.
-- `allowNonWorkspaceAccess` is off by default. Leave it off unless a task needs files outside the workspace root.
+- `allowNonWorkspaceAccess` is off by default. Leave it off unless a task needs files outside the workspace root. As of December 7, 2026 (agy 1.5.14 and 1.5.16), Auto mode does not wait for this setting. It reads files outside the workspace without asking. It also edits files in other version-controlled repositories, or adds new content outside the workspace, without asking. To keep the agent inside the workspace, add `deny` or `ask` rules for those paths, or use the default mode.
 - Keep `request-review` for any repository that matters. Use `always-proceed` and `--dangerously-skip-permissions` only in sandboxed or throwaway workspaces.
 - `agy` has no offline mode. It authenticates to Google's cloud and has no local-model endpoint.
 

@@ -219,7 +219,7 @@ Exercise 3: Sentry Integration (Optional)
 - **Missing escalation**: Critical failures must escalate
 
 #### Exercise 3
-- **Module not found**: `pip install sentry-sdk`
+- **Module not found**: `pip install "sentry-sdk>=2.0.0,<3.0"`
 - **Events not appearing**: Check if using real or placeholder DSN
 - **Sync vs async**: Sentry SDK calls are synchronous (no `await`)
 

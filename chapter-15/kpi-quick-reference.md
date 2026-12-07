@@ -95,6 +95,8 @@ The reason for each and its replacement metric: Table 15.15 in the book.
 
 Get these six running before you wire any of the KPIs above. They need only Git, CI, and your tool admin console. Details: Table 15.17 in the book.
 
+If a weekly export reads a vendor usage report, read columns by header name, not position. As of December 7, 2026: GitHub's usage reports added a `user_id` column next to `username` on December 2, 2026, and every later column moved one position right ([GitHub changelog](https://blog.github.com/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/)). Keep your own copy of each export. GitHub's billing usage report API returns only the past 24 months from January 1, 2027 ([GitHub changelog](https://blog.github.com/changelog/2026-12-02-billing-usage-report-api-limited-to-the-past-24-months/)).
+
 - [ ] Time-to-PR
 - [ ] Time-to-merge
 - [ ] AI-assisted flag on the PR template

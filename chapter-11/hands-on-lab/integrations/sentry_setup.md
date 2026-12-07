@@ -233,7 +233,7 @@ Click on your test event to see:
 
 **Solution**:
 ```bash
-pip install sentry-sdk
+pip install "sentry-sdk>=2.0.0,<3.0"
 ```
 
 Or install all requirements:
