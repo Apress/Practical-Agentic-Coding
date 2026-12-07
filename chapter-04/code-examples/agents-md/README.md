@@ -71,7 +71,7 @@ AGENTS.md is guidance for the model. Hard blocking needs a hook, linter, or CI c
 ## Related Resources
 
 - [agents.md](https://agents.md/): the AGENTS.md convention
-- [How to write a great AGENTS.md](https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/): GitHub's analysis of 2,500+ repositories, cited in Exercise 4.1
+- [How to write a great AGENTS.md](https://blog.github.com/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/): GitHub's analysis of 2,500+ repositories, cited in Exercise 4.1
 - Chapter 5: Amazon Kiro, which reads AGENTS.md as a steering file
 - Chapter 7: Cursor and GitHub Copilot, which both pick up AGENTS.md automatically
 - Chapter 8: Claude Code, whose own file for the same role is CLAUDE.md

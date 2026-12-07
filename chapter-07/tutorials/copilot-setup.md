@@ -308,6 +308,6 @@ Behind a firewall or proxy, allow the hosts in GitHub's Copilot allowlist refere
 ## Resources
 
 - [Official Documentation](https://docs.github.com/copilot)
-- [Changelog](https://github.blog/changelog/label/copilot/)
+- [Changelog](https://blog.github.com/changelog/?label=copilot)
 - [GitHub Community](https://github.com/community)
 - [Status Page](https://www.githubstatus.com/)

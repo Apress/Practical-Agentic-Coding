@@ -14,7 +14,7 @@ The four phases take about 2.5 hours. When every item in the completion checklis
 
 > **As of November 7, 2026.** The prompts below match the book's Section 6.6 word for word (without the `>` prompt marker the book prints for `agy`). Where current tools differ from the book, follow this file:
 >
-> - Genkit's `init:ai-tools` (Step 2.1) configures your AI coding tool. It does not install the Gemini plugin. As of December 7, 2026, Genkit CLI 1.46.0 and later deprecate the command. See Step 2.1.
+> - Genkit's `init:ai-tools` (Step 2.1) configures your AI coding tool in the book. As of December 7, 2026, Genkit CLI 1.46.0 and later print a deprecation notice instead, and MoneyMind's lockfile installs 1.46.0. Step 2.1 gives the replacement. Neither installs the Gemini plugin.
 > - The project needs Node.js 20.6 or newer (22 or 24 LTS recommended). Genkit CLI 1.46.0 and later (November 30, 2026) need Node.js 20.19 or newer.
 > - The reference app uses Next.js 15.5 (see the note under Step 1.4).
 > - Antigravity loads a file in `.agents/rules/` only if it has a valid `trigger` in its frontmatter (see Step 1.2).
@@ -133,20 +133,22 @@ NOT include a pages directory.
 
 ### Step 2.1: Genkit Initialization
 
-In your terminal:
+The book runs:
 
 ```bash
 npx genkit init:ai-tools
 ```
 
-1. Pick the **Gemini CLI** option. The book recommends this entry for the Antigravity CLI workflow (Section 6.4).
+> **Note:** As of December 7, 2026, that command prints a deprecation notice and does nothing else in Genkit CLI 1.46.0 and later (November 30, 2026). The picker is gone, and the command is hidden from `genkit --help`. MoneyMind's lockfile installs Genkit CLI 1.46.0 since repository release v1.0.2, so the book's command prints the notice here too. Follow the steps below instead. Genkit CLI 1.46.0 needs Node.js 20.19 or newer. [Genkit CLI 1.46.0](https://github.com/genkit-ai/genkit/releases/tag/genkit-cli%401.46.0), [Develop with AI](https://genkit.dev/docs/js/develop-with-ai/)
+
+In your terminal, from `moneymind/`:
+
+1. Install the Genkit Agent Skill: `npx skills add genkit-ai/skills --skill developing-genkit-js -a antigravity-cli`. If it asks where to install, pick the project. The `-a antigravity-cli` flag puts the skill in `.agents/skills/developing-genkit-js/`, the folder agy reads. The command also writes `skills-lock.json` in the project.
 2. Register the Genkit MCP server with agy: `agy mcp add genkit -- npx genkit mcp --no-update-notification`.
 3. Check that `agy mcp list` shows `genkit`.
 
-In Genkit CLI 1.44, `init:ai-tools` configures the AI coding assistants you select. It registers the Genkit MCP server and installs context files that describe Genkit's structure and features to the assistant. It writes the MCP server entry to the project's `.gemini/settings.json`. agy does not read that file. As of agy 1.4.2, its `/mcp` panel lists servers from `~/.gemini/config/mcp_config.json` and `.agents/mcp_config.json` only. That is why step 2 is needed.
+In Genkit CLI 1.44 and earlier, `init:ai-tools` did both jobs through a picker. Its **Gemini CLI** option (the name of agy's predecessor, and the entry the book recommends for the Antigravity CLI workflow in Section 6.4) wrote the MCP server entry to the project's `.gemini/settings.json`. agy does not read that file. As of agy 1.4.2, its `/mcp` panel lists servers from `~/.gemini/config/mcp_config.json` and `.agents/mcp_config.json` only. That is why step 2 registers the server directly.
 
-> **Note:** As of December 7, 2026, `npx genkit init:ai-tools` prints a deprecation notice and does nothing else in Genkit CLI 1.46.0 and later (November 30, 2026). The picker is gone, and the command is hidden from `genkit --help`. MoneyMind's lockfile keeps Genkit CLI 1.44.1, so after `npm install` the book's command still runs here and the picker says "Gemini CLI", the name of agy's predecessor. Pick it. In a fresh project, or after upgrading the CLI, skip the picker. Install the Genkit Agent Skill with `npx skills add genkit-ai/skills --skill developing-genkit-js -a antigravity-cli`. The `-a antigravity-cli` flag puts it in `.agents/skills/developing-genkit-js/`, the folder agy reads. Then run step 2 to register the MCP server with agy. Genkit CLI 1.46.0 also needs Node.js 20.19 or newer. [Genkit CLI 1.46.0](https://github.com/genkit-ai/genkit/releases/tag/genkit-cli%401.46.0), [Develop with AI](https://genkit.dev/docs/js/develop-with-ai/)
->
 > This step does not install the Google Generative AI plugin. The Gemini models come from the `@genkit-ai/google-genai` package. MoneyMind's `package.json` already lists it. In a fresh project, add it with `npm install genkit @genkit-ai/google-genai`.
 >
 > The first time you run a Genkit command, it prints a cookie and analytics notice and waits for Enter.

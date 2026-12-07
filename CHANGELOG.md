@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.2: dependency and link fixes, December 7, 2026
+
+- Chapter 6: refreshed `moneymind/package-lock.json` to clear the open security advisories that had a compatible fix. Next.js moves to 15.5.29, Genkit to 1.44.0, Genkit CLI to 1.46.0, and the transitive packages (cross-spawn, websocket-driver, ws, adm-zip, hono, fast-xml-parser, and others) to patched releases. `package.json` gains an `overrides` block for `postcss` and `uuid`. Advisories in packages pinned by Genkit 1.44 (OpenTelemetry 1.25, Zod 3) and in the Jest and Google Cloud toolchains stay open until those projects release fixes. Verified with `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, and a Genkit server start on Node.js 24.
+- Chapter 6: Genkit CLI 1.46.0 prints a deprecation notice for `init:ai-tools`, so Step 2.1 of the lab and the Genkit tutorial now run the Genkit Agent Skill install and the agy MCP registration directly. The book's command stays listed.
+- All chapters: GitHub changelog links use blog.github.com, the address the pages resolve to, in place of a mix of github.blog and blog.github.com.
+
 ## v1.0.1: tool fixes as of December 7, 2026
 
 A fix release. It corrects steps, settings, pins, and model names that changed between November 7 and December 7, 2026. Every changed note carries the date "As of December 7, 2026". Notes that did not need a change keep "As of November 7, 2026". No lab was restructured.

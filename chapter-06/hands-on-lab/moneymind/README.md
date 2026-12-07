@@ -44,7 +44,9 @@ cp .env.example .env
 # edit .env and set GEMINI_API_KEY
 ```
 
-`npm ci` installs the exact dependency versions recorded in `package-lock.json`. This project was tested with those versions. On Windows, copy the template with `copy .env.example .env` (CMD) or `Copy-Item .env.example .env` (PowerShell).
+`npm ci` installs the exact dependency versions recorded in `package-lock.json`. This project was tested with those versions.
+
+> **Note (as of December 7, 2026).** Repository release v1.0.2 refreshed `package-lock.json` to clear the published security advisories that had a compatible fix: Next.js 15.5.29, Genkit 1.44.0, Genkit CLI 1.46.0, and patched releases of the transitive packages. `package.json` carries an `overrides` block that holds `postcss` and `uuid` at patched versions for every package that depends on them. The advisories still open after this refresh sit in packages that Genkit 1.44 pins (OpenTelemetry 1.25 and Zod 3) and in the Jest and Google Cloud toolchains. They clear when those projects release fixes. Run `npm audit` for the current list. The refreshed lockfile was tested with `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, and `npm run genkit` on Node.js 24. On Windows, copy the template with `copy .env.example .env` (CMD) or `Copy-Item .env.example .env` (PowerShell).
 
 ### Verify your clone
 

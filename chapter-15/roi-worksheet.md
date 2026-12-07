@@ -23,7 +23,7 @@ Include every category. Definitions and the rows budgets most often miss: Table 
 
 Interactive and unattended agent usage are often metered as separate billing streams. If your vendor splits them, give each its own row.
 
-Check which account each stream bills to. As of December 7, 2026: from December 30, 2026, Copilot code review bills to the organization by default unless you choose Member ([GitHub changelog](https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization)).
+Check which account each stream bills to. As of December 7, 2026: from December 30, 2026, Copilot code review bills to the organization by default unless you choose Member ([GitHub changelog](https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/)).
 
 ## Step 2: Total value, per quarter
 

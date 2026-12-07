@@ -215,7 +215,7 @@ Chapter 12's lab needs nothing but Python.
 
 ## Releases
 
-Release v1.0 is the first release of this repository. It accompanies the published book. Its tool notes are current as of November 7, 2026. Release v1.0.1 fixes the steps, settings, and pins that changed by December 7, 2026. See [CHANGELOG.md](CHANGELOG.md).
+Release v1.0 is the first release of this repository. It accompanies the published book. Its tool notes are current as of November 7, 2026. Release v1.0.1 fixes the steps, settings, and pins that changed by December 7, 2026. Release v1.0.2 refreshes the Chapter 6 lab's dependency lockfile and normalizes links. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Reporting issues
 

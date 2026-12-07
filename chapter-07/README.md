@@ -44,7 +44,7 @@ The files in this directory match both tools as they work as of December 7, 2026
   The terminal has no Cmd+K prompt bar either (Cursor 3.28). To get a shell command, select the terminal text, press Cmd+K, and ask the agent for the command.
 - **Copilot Edit mode.** VS Code deprecated Edit mode in version 1.110. VS Code 1.126 and later offer it only when an administrator has disabled Agent mode by policy. The exercises here use Agent mode instead. They review each proposed edit before keeping it.
 - **VS Code harness.** VS Code 1.146 (November 2026) deprecated the Local harness. VS Code removes it in February 2027. New sessions use the Copilot harness. To check, start a new session and pick **Copilot** under **Session Target**. The Copilot harness does not load `*.prompt.md` prompt files, chat participants such as `@github`, or tool sets. It reads MCP servers from `.mcp.json`, not `.vscode/mcp.json`. To move older customizations, run **Chat: Open Customizations** and select **Migrations**. [Move from Local to Copilot](https://code.visualstudio.com/docs/agents/run/move-to-copilot)
-- **Copilot code review billing.** On Copilot Business and Enterprise, if no one has picked who pays for code review, reviews by licensed members bill to the organization from December 30, 2026. To keep member billing, select **Member** in the organization or enterprise Copilot policy settings before then. [Code review billing default](https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization)
+- **Copilot code review billing.** On Copilot Business and Enterprise, if no one has picked who pays for code review, reviews by licensed members bill to the organization from December 30, 2026. To keep member billing, select **Member** in the organization or enterprise Copilot policy settings before then. [Code review billing default](https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/)
 - **GitHub Spark.** GitHub has retired Spark on github.com (August 2026) and GitHub Models (July 2026). See [`tutorials/github-spark.md`](./tutorials/github-spark.md) for the status and the Section 7.3 steps you can still run.
 - **Names.** GitHub calls the book's "Copilot Async Agent" the **Copilot cloud agent**. The agent dashboard the book calls mission control is the agents page at github.com/copilot/agents.
 
@@ -67,31 +67,31 @@ Chapter 7 teaches agentic development with Cursor and GitHub Copilot. The capabi
   - a REST API for outside systems such as Jira or PagerDuty
   - the success or failure of another automation
 
-  Shared automations belong to a repository. VS Code runs automations in the cloud from the Agents window (setting `chat.automations.cloud.enabled`), or locally on a cron schedule. Introduced in October 2026. [Shared workflows with Copilot Automations](https://github.blog/changelog/2026-10-28-build-shared-workflows-for-your-team-with-copilot-automations)
-- **Code review effort, approvals, and API.** The Max review effort runs several independent review agents on models from different providers. It reconciles their findings. It costs more time and AI Credits. Copilot's approval can count toward required approvals. The approval is dismissed when more commits are pushed. You can request reviews and set the effort level through the REST and GraphQL APIs. You can also manage code review settings through the API. Introduced in October 2026. [Max and approvals](https://github.blog/changelog/2026-10-28-copilot-code-review-merge-with-confidence-with-max-and-approvals)
-- **Agent Merge.** Select **Watch and fix** in a pull request's merge box. Copilot then fixes failing Actions workflows, merge conflicts, or both in a cloud development environment. It works with auto-merge. It can be on by default for all your pull requests. Introduced on github.com in October 2026. [Agent Merge](https://github.blog/changelog/2026-10-28-agent-merge-watches-and-fixes-pull-requests-in-the-cloud)
-- **Copilot Fusion.** In the model picker, choose Copilot Fusion with an effort level (Standard, High, or Max) instead of a single model. Copilot picks the model for each prompt, or orchestrates several, for example in a cascade. Local models can be part of the mix. Introduced in October 2026. [Copilot Fusion](https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion)
+  Shared automations belong to a repository. VS Code runs automations in the cloud from the Agents window (setting `chat.automations.cloud.enabled`), or locally on a cron schedule. Introduced in October 2026. [Shared workflows with Copilot Automations](https://blog.github.com/changelog/2026-10-28-build-shared-workflows-for-your-team-with-copilot-automations/)
+- **Code review effort, approvals, and API.** The Max review effort runs several independent review agents on models from different providers. It reconciles their findings. It costs more time and AI Credits. Copilot's approval can count toward required approvals. The approval is dismissed when more commits are pushed. You can request reviews and set the effort level through the REST and GraphQL APIs. You can also manage code review settings through the API. Introduced in October 2026. [Max and approvals](https://blog.github.com/changelog/2026-10-28-copilot-code-review-merge-with-confidence-with-max-and-approvals/)
+- **Agent Merge.** Select **Watch and fix** in a pull request's merge box. Copilot then fixes failing Actions workflows, merge conflicts, or both in a cloud development environment. It works with auto-merge. It can be on by default for all your pull requests. Introduced on github.com in October 2026. [Agent Merge](https://blog.github.com/changelog/2026-10-28-agent-merge-watches-and-fixes-pull-requests-in-the-cloud/)
+- **Copilot Fusion.** In the model picker, choose Copilot Fusion with an effort level (Standard, High, or Max) instead of a single model. Copilot picks the model for each prompt, or orchestrates several, for example in a cascade. Local models can be part of the mix. Introduced in October 2026. [Copilot Fusion](https://blog.github.com/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/)
 - **Local sandboxing.** In Copilot CLI, the Copilot app, and VS Code, the commands Copilot runs have restricted access to:
   - the filesystem
   - the network
   - Git and `gh` credentials
   - local MCP servers
 
-  This works on Windows, macOS, and Linux. Enterprises can require the sandbox through managed settings. Introduced in October 2026. [Local sandboxing](https://github.blog/changelog/2026-10-07-local-sandboxing-for-github-copilot-now-generally-available)
-- **Assisted permissions.** A model classifies each command, path, or URL request. Clearly safe ones proceed. The rest ask you. Turn it on with `/permissions` in Copilot CLI, or from the permissions picker in VS Code. Admins can block Allow All while keeping Assisted, or set the default mode. Introduced in October 2026. [Assisted permissions](https://github.blog/changelog/2026-10-26-github-copilot-assisted-permissions-generally-available)
+  This works on Windows, macOS, and Linux. Enterprises can require the sandbox through managed settings. Introduced in October 2026. [Local sandboxing](https://blog.github.com/changelog/2026-10-07-local-sandboxing-for-github-copilot-now-generally-available/)
+- **Assisted permissions.** A model classifies each command, path, or URL request. Clearly safe ones proceed. The rest ask you. Turn it on with `/permissions` in Copilot CLI, or from the permissions picker in VS Code. Admins can block Allow All while keeping Assisted, or set the default mode. Introduced in October 2026. [Assisted permissions](https://blog.github.com/changelog/2026-10-26-github-copilot-assisted-permissions-generally-available/)
 - **Enterprise controls.** Enterprise admins can:
   - set one default policy (Enabled, Disabled, or Let organizations decide) for Copilot features added later
   - require or block plugins, and limit plugin marketplaces
   - enforce the enterprise `allowedMcpServers` list, in VS Code 1.145 and later
 
-  Members can ask for a larger AI Credit budget. Owners approve it under Requests from members. Introduced in September and October 2026. [Global default for Copilot features](https://github.blog/changelog/2026-10-22-global-default-for-copilot-features-generally-available)
+  Members can ask for a larger AI Credit budget. Owners approve it under Requests from members. Introduced in September and October 2026. [Global default for Copilot features](https://blog.github.com/changelog/2026-10-22-global-default-for-copilot-features-generally-available/)
 - **Impact dashboard and usage metrics API.** The Copilot impact dashboard shows feature engagement, industry comparisons, and agent adoption. Agent adoption includes Copilot Chat and the VS Code Agents window. The usage metrics API reports:
   - VS Code Agents use
   - custom skills, agents, and MCP servers
   - bring-your-own-key and enterprise custom models
   - the per-repository rate at which Copilot code review comments get addressed
 
-  Introduced in September through November 2026. [Impact dashboard updates](https://github.blog/changelog/2026-11-06-copilot-impact-dashboard-adds-chat-and-vs-code-agent-usage)
+  Introduced in September through November 2026. [Impact dashboard updates](https://blog.github.com/changelog/2026-11-06-copilot-impact-dashboard-adds-chat-and-vs-code-agent-usage/)
 
 ## Directory Structure
 
